@@ -96,7 +96,7 @@ const cohorts = [
         mark: "부산 피팅",
         theme: "industry",
         description: "부산 피팅 홈페이지입니다. 자체 도메인 등록 예정입니다.",
-        href: "https://www.busanfittig.com/",
+        href: "https://www.busanfitting.com/",
       },
     ],
   },
