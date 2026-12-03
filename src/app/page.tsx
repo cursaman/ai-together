@@ -88,7 +88,7 @@ const cohorts = [
         mark: "가위닥터",
         theme: "craft",
         description: "미용·애견 가위 연마와 수리, 택배 접수 방법을 소개하는 홈페이지입니다. 자체 도메인 등록 예정입니다.",
-        href: "https://www.gawidocotr.co.kr/",
+        href: "https://gawidoctor.co.kr/",
       },
       {
         title: "부산 피팅",
