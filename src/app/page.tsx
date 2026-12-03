@@ -64,7 +64,7 @@ const cohorts = [
     id: "third-cohort-title",
     label: "3기 작품",
     title: "3기 참여자가 직접 만든 작품",
-    description: "참여자가 직접 제작해 자체 도메인으로 공개한 홈페이지입니다.",
+    description: "참여자가 직접 제작한 홈페이지와 자체 도메인 공개 작업을 소개합니다.",
     projects: [
       {
         title: "유진코트",
@@ -81,6 +81,14 @@ const cohorts = [
         theme: "golf",
         description: "학교·교육기관·기업을 위한 안전·환경·AI 활용 교육 프로그램과 교육자료를 소개하는 홈페이지입니다.",
         href: "https://hyunjulab.com/",
+      },
+      {
+        title: "가위닥터 사사끼",
+        category: "가위 연마·수리",
+        mark: "가위닥터",
+        theme: "craft",
+        description: "미용·애견 가위 연마와 수리, 택배 접수 방법을 소개하는 홈페이지입니다. 자체 도메인 연결을 준비하고 있습니다.",
+        href: "https://www.gawidocotr.co.kr/",
       },
     ],
   },
