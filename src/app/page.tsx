@@ -98,6 +98,14 @@ const cohorts = [
         description: "부산 피팅 홈페이지입니다. 자체 도메인 등록 예정입니다.",
         href: "https://www.busanfitting.com/",
       },
+      {
+        title: "굿피쉬",
+        category: "홈페이지 제작",
+        mark: "굿피쉬",
+        theme: "industry",
+        description: "굿피쉬 홈페이지입니다. 자체 도메인 등록 진행 중입니다.",
+        href: "https://www.goodfish.kr/",
+      },
     ],
   },
 ];
