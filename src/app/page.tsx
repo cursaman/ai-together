@@ -106,6 +106,14 @@ const cohorts = [
         description: "굿피쉬 홈페이지입니다. 자체 도메인 등록 진행 중입니다.",
         href: "https://www.goodfish.kr/",
       },
+      {
+        title: "마린컨버전",
+        category: "해양 전문 홈페이지",
+        mark: "MARINE CONVERSION",
+        theme: "industry",
+        description: "부산·경남·울산을 중심으로 중고어선 매매, 어선 리뉴얼, FRP 자원순환 사업을 소개하는 홈페이지입니다.",
+        href: "https://marinecv.co.kr/",
+      },
     ],
   },
 ];
