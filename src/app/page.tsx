@@ -13,33 +13,27 @@ const steps = [
 ];
 
 const firstCohortProjects = [
-  { title: "가위닥터 사사끼", category: "가위 연마·수리", mark: "가위닥터", theme: "craft", description: "미용·애견 가위 연마와 수리 서비스, 택배 접수 방법을 소개하는 홈페이지입니다.", href: "https://groompick-kappa.vercel.app/" },
-  { title: "바른골프피팅센터 동래점", category: "골프 피팅", mark: "BARUN", theme: "golf", description: "클럽 피팅·수리·그립 교체 서비스와 센터 위치, 상담 정보를 안내하는 홈페이지입니다.", href: "https://barun-fitting-dongnae.vercel.app/" },
-  { title: "인지아이앤에스", category: "제조 디지털 혁신", mark: "I&S", theme: "industry", description: "디지털 트윈, 스마트팩토리, 산업 IoT 등 제조 디지털 혁신 사업을 소개하는 기업 홈페이지입니다.", href: "https://ingins-5b3f.vercel.app/" },
+  { title: "가위닥터 사사끼", category: "가위 연마·수리", description: "미용·애견 가위 연마와 수리 서비스, 택배 접수 방법을 소개하는 홈페이지입니다.", href: "https://groompick-kappa.vercel.app/" },
+  { title: "바른골프피팅센터 동래점", category: "골프 피팅", description: "클럽 피팅·수리·그립 교체 서비스와 센터 위치, 상담 정보를 안내하는 홈페이지입니다.", href: "https://barun-fitting-dongnae.vercel.app/" },
+  { title: "인지아이앤에스", category: "제조 디지털 혁신", description: "디지털 트윈, 스마트팩토리, 산업 IoT 등 제조 디지털 혁신 사업을 소개하는 기업 홈페이지입니다.", href: "https://ingins-5b3f.vercel.app/" },
 ];
 
 const secondCohortProjects = [
   {
     title: "한국안전교육",
     category: "안전교육",
-    mark: "한국안전교육",
-    theme: "industry",
     description: "양산 건설업 기초안전보건교육 일정과 준비물을 안내합니다.",
     href: "https://korea-safety-web.vercel.app/",
   },
   {
     title: "돌봄 준비 안내서",
     category: "돌봄·요양",
-    mark: "돌봄 안내",
-    theme: "golf",
     description: "방문요양센터 개설 기준과 요양보호사 자격증 취득 절차를 안내합니다.",
     href: "https://dolbom-guide.vercel.app/",
   },
   {
     title: "PC픽",
     category: "PC 사양·가격 비교",
-    mark: "PC픽",
-    theme: "craft",
     description: "FHD, QHD, 4K 게이밍 PC의 사양과 국내 판매가를 비교할 수 있습니다.",
     href: "https://pcpik.vercel.app/",
   },
@@ -47,74 +41,65 @@ const secondCohortProjects = [
 
 const cohorts = [
   {
-    id: "cohort-title",
-    label: "1기 작품",
-    title: "1기 참여자가 직접 만든 작품",
-    description: "가위 수리점, 골프 피팅센터, 기업 소개까지. 참여자가 자신의 사업을 소개하기 위해 직접 제작하고 공개한 홈페이지입니다.",
-    projects: firstCohortProjects,
-  },
-  {
-    id: "second-cohort-title",
-    label: "2기 작품",
-    title: "2기 참여자가 직접 만든 작품",
-    description: "안전교육, 돌봄 준비, 게이밍 PC 비교를 주제로 참여자가 만든 사이트입니다.",
-    projects: secondCohortProjects,
-  },
-  {
     id: "third-cohort-title",
-    label: "3기 작품",
+    label: "3기",
+    status: "도메인 연결",
     title: "3기 참여자가 직접 만든 작품",
-    description: "참여자가 직접 제작한 홈페이지와 자체 도메인 공개 작업을 소개합니다.",
+    description: "직접 만든 홈페이지에 자체 도메인을 연결해 공개했어요.",
     projects: [
       {
         title: "유진코트",
-        category: "기업 홈페이지",
-        mark: "유진코트",
-        theme: "industry",
-        description: "Vercel에 자체 도메인을 연결하고 구글·네이버 검색엔진 등록까지 진행한 기업 홈페이지입니다.",
+        category: "기계·설비 도장",
+        description: "기계·설비 도장 사례를 소개합니다. Vercel에 자체 도메인을 연결하고 구글·네이버 검색 등록을 마쳤습니다.",
         href: "https://www.yujincoat.com/",
       },
       {
         title: "현주에듀랩",
         category: "교육 프로그램",
-        mark: "현주에듀랩",
-        theme: "golf",
         description: "학교·교육기관·기업을 위한 안전·환경·AI 활용 교육 프로그램과 교육자료를 소개하는 홈페이지입니다.",
         href: "https://hyunjulab.com/",
       },
       {
         title: "가위닥터 사사끼",
         category: "가위 연마·수리",
-        mark: "가위닥터",
-        theme: "craft",
-        description: "미용·애견 가위 연마와 수리, 택배 접수 방법을 소개하는 홈페이지입니다. 자체 도메인 등록 예정입니다.",
+        description: "헤어·애견 미용 가위 연마와 판매, 수리 접수 방법을 안내합니다.",
         href: "https://gawidoctor.co.kr/",
       },
       {
         title: "부산 피팅",
-        category: "홈페이지 제작",
-        mark: "부산 피팅",
-        theme: "industry",
-        description: "부산 피팅 홈페이지입니다. 자체 도메인 등록 예정입니다.",
+        category: "골프 피팅",
+        description: "부산 동래 바른골프피팅센터의 정밀 피팅 서비스와 시타 예약 방법을 안내합니다.",
         href: "https://www.busanfitting.com/",
       },
       {
         title: "굿피쉬",
-        category: "홈페이지 제작",
-        mark: "굿피쉬",
-        theme: "industry",
-        description: "굿피쉬 홈페이지입니다. 자체 도메인 등록 진행 중입니다.",
+        category: "수산물 판매",
+        description: "‘죽은척하는생선가게’의 생선 손질 과정과 상품을 소개하고 온라인 구매와 라이브 방송으로 연결합니다.",
         href: "https://www.goodfish.kr/",
       },
       {
         title: "마린컨버전",
         category: "해양 전문 홈페이지",
-        mark: "MARINE CONVERSION",
-        theme: "industry",
         description: "부산·경남·울산을 중심으로 중고어선 매매, 어선 리뉴얼, FRP 자원순환 사업을 소개하는 홈페이지입니다.",
         href: "https://marinecv.co.kr/",
       },
     ],
+  },
+  {
+    id: "second-cohort-title",
+    label: "2기",
+    status: "Vercel 공개",
+    title: "2기 참여자가 직접 만든 작품",
+    description: "안전교육, 돌봄 준비, 게이밍 PC 비교를 주제로 참여자가 만든 사이트입니다.",
+    projects: secondCohortProjects,
+  },
+  {
+    id: "cohort-title",
+    label: "1기",
+    status: "Vercel 공개",
+    title: "1기 참여자가 직접 만든 작품",
+    description: "가위 수리점, 골프 피팅센터, 기업 소개까지. 참여자가 자신의 사업을 소개하기 위해 직접 제작하고 공개한 홈페이지입니다.",
+    projects: firstCohortProjects,
   },
 ];
 
@@ -247,30 +232,46 @@ export default async function Home() {
 
       <section className="how-section" aria-labelledby="how-title"><div className="market-heading centered light"><div><p>참여 방법</p><h2 id="how-title">처음이어도 3단계면 충분해요</h2></div></div><ol>{steps.map((step) => <li key={step.number}><span>{step.number}</span><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol><Link className="button button-light" href="/guide">처음 오신 분 안내 →</Link></section>
 
-      {cohorts.map((cohort) => (
-        <section className="showcase-section cohort-section" aria-labelledby={cohort.id} key={cohort.id}>
-          <div className="market-heading">
-            <div>
-              <h2 id={cohort.id}>{cohort.title}</h2>
-              <span>{cohort.description}</span>
+      <div id="participant-works">
+        {cohorts.map((cohort) => (
+          <section className="showcase-section cohort-section" aria-labelledby={cohort.id} key={cohort.id}>
+            <nav className="cohort-nav" aria-label={cohort.label + "에서 다른 기수로 이동"}>
+              {cohorts.map((item) => (
+                <a key={item.id} href={"#" + item.id} aria-current={item.id === cohort.id ? "location" : undefined}>
+                  {item.label} <span>{item.projects.length}개</span>
+                </a>
+              ))}
+            </nav>
+            <div className="market-heading">
+              <div>
+                <h2 id={cohort.id}>{cohort.title}</h2>
+                <span>{cohort.description}</span>
+              </div>
             </div>
-          </div>
-          <div className="showcase-grid cohort-grid">
-            {cohort.projects.map((project) => (
-              <a href={project.href} target="_blank" rel="noopener noreferrer" key={project.href} aria-label={project.title + " 작품 사이트 보기 (새 창)"}>
-                <div className={"cohort-cover cohort-cover-" + project.theme} aria-hidden="true">
-                  <span>{cohort.label}</span>
-                  <b>{project.mark}</b>
-                  <small>{project.category}</small>
-                </div>
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
-                <strong>작품 사이트 보기 ↗</strong>
-              </a>
-            ))}
-          </div>
-        </section>
-      ))}
+            <div className="showcase-grid cohort-grid">
+              {cohort.projects.map((project) => (
+                <a href={project.href} target="_blank" rel="noopener noreferrer" key={project.href} aria-label={`${cohort.label} ${project.title} · ${cohort.status} · 작품 사이트 보기 (새 창)`}>
+                  <div className="showcase-preview">
+                    <Image
+                      src={`/images/cohorts/${new URL(project.href).hostname}.jpg`}
+                      alt=""
+                      fill
+                      sizes="(max-width: 600px) 92vw, (max-width: 900px) 45vw, (max-width: 1370px) 30vw, 404px"
+                    />
+                  </div>
+                  <div className="cohort-meta">
+                    <span>{project.category}</span>
+                    <span className="project-status">{cohort.status}</span>
+                  </div>
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+                  <strong>작품 사이트 보기 ↗</strong>
+                </a>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
 
       <section className="showcase-section conversion-showcase" aria-labelledby="showcase-title">
         <div className="market-heading">

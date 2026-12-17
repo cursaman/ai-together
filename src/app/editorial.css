@@ -29,6 +29,24 @@ h1, h2, h3, h4 { font-family: var(--font-body), "Apple SD Gothic Neo", sans-seri
 .nav-cta, .site-header .mobile-menu summary { border-radius: 999px; box-shadow: none; }
 .site-header .nav-cta { background: var(--ink); color: #fff; }
 .site-header .nav-cta:hover { background: var(--green); color: #fff; }
+.mobile-works { display: none; }
+@media (max-width: 1050px) {
+  .site-header .nav-shell { gap: 16px; }
+  .site-header .desktop-nav { gap: 16px; }
+}
+@media (max-width: 900px) {
+  .mobile-works {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-left: auto;
+    color: var(--green);
+    font-size: .88rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .site-header .mobile-menu { margin-left: 0; }
+}
 .site-footer { background: transparent; border-top: 1px solid var(--line); }
 
 .home-editorial h2 {
@@ -179,11 +197,64 @@ h1, h2, h3, h4 { font-family: var(--font-body), "Apple SD Gothic Neo", sans-seri
 .home-editorial .showcase-grid { gap: clamp(12px, 2vw, 24px); }
 .home-editorial .showcase-grid > a { min-width: 0; min-height: 0; border-radius: 16px; box-shadow: none; }
 .home-editorial .showcase-preview { height: auto; aspect-ratio: 16 / 10; }
-.home-editorial .cohort-cover { min-height: 168px; }
-.home-editorial .cohort-cover b { font-size: clamp(1.4rem, 3vw, 2.3rem); }
-.home-editorial .cohort-cover-craft { background: #8d3e1e; }
-.home-editorial .cohort-cover-golf { background: #3b492f; }
-.home-editorial .cohort-cover-industry { background: #343c4d; }
+#participant-works { scroll-margin-top: 72px; }
+.home-editorial .cohort-section { padding-block: clamp(32px, 4vw, 58px); }
+.home-editorial .cohort-section h2 {
+  scroll-margin-top: 164px;
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.cohort-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.cohort-nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 clamp(12px, 2vw, 22px);
+  min-height: 44px;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: .92rem;
+  font-weight: 800;
+}
+.cohort-nav span { font-weight: 500; font-size: .8rem; }
+.cohort-nav a:hover { border-color: var(--brand-orange); }
+.cohort-nav a[aria-current] { background: var(--ink); color: white; border-color: var(--ink); }
+.cohort-nav a[aria-current] span { color: #ffca83; }
+.home-editorial .cohort-section .market-heading { margin-bottom: 26px; }
+.home-editorial .cohort-grid .showcase-preview { aspect-ratio: 1.75; margin-bottom: 18px; }
+.cohort-grid .showcase-preview img { object-position: left top; }
+.cohort-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.project-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: .75rem;
+  color: #29513e;
+  background: #edf6ef;
+}
+.project-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #318457;
+}
+.home-editorial .cohort-grid h3 { line-height: 1.35; letter-spacing: -.04em; }
+.home-editorial .cohort-grid strong { font-size: .88rem; }
 .home-editorial .showcase-grid h3 { margin-block: 10px; }
 .home-editorial .showcase-grid p { margin-bottom: 18px; overflow: visible; display: block; }
 .home-editorial .showcase-more summary { border-radius: 999px; }
