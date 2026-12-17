@@ -4,10 +4,11 @@ import { useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const works = { href: "/#participant-works", label: "참여자 작품" };
+function WorksLink({ className, onClick }: { className?: string; onClick?: () => void }) {
+  return <a href="/#participant-works" className={className} onClick={onClick}>참여자 작품</a>;
+}
 
 const navigation = [
-  works,
   { href: "/meetings", label: "지난 모임" },
   { href: "/guide", label: "처음 오셨나요?" },
   { href: "/reviews", label: "후기" },
@@ -31,13 +32,15 @@ export default function SiteHeader() {
           <span className="brand-mark">AI</span><span>Together</span>
         </Link>
         <nav className="desktop-nav" aria-label="주요 메뉴">
+          <WorksLink />
           {navigation.map((item) => <Link href={item.href} aria-current={isCurrentPath(pathname,item.href)?"page":undefined} key={item.href}>{item.label}</Link>)}
         </nav>
         <Link className="nav-cta" href="/#lesson-guide">1:1 교습 안내</Link>
-        <Link className="mobile-works" href={works.href} onNavigate={closeMenu}>{works.label}</Link>
+        <WorksLink className="mobile-works" onClick={closeMenu} />
         <details className="mobile-menu" ref={menu}>
           <summary aria-label="메뉴 열기"><span aria-hidden="true"/><span aria-hidden="true"/><span aria-hidden="true"/></summary>
           <nav aria-label="모바일 메뉴">
+            <WorksLink onClick={closeMenu} />
             {navigation.map((item) => <Link onNavigate={closeMenu} href={item.href} aria-current={isCurrentPath(pathname,item.href)?"page":undefined} key={item.href}>{item.label}</Link>)}
             <Link onNavigate={closeMenu} className="mobile-menu-cta" href="/#lesson-guide">1:1 교습 안내 →</Link>
           </nav>
