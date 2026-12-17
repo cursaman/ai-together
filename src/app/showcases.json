@@ -1,0 +1,316 @@
+[
+  {
+    "category": "가게·기업",
+    "title": "바다식탁",
+    "type": "수산물 쇼핑몰",
+    "description": "오늘의 상품에서 장바구니까지 이어지는 구매 흐름을 살펴보세요.",
+    "href": "https://bada-siktak-psi.vercel.app/",
+    "image": "/images/showcase/bada-siktak.webp"
+  },
+  {
+    "category": "검색·추천",
+    "title": "모아봄",
+    "type": "정부 지원사업",
+    "description": "추천 검색어와 마감일로 필요한 공고를 찾는 방법을 보여줘요.",
+    "href": "https://gov-support-mu.vercel.app/",
+    "image": "/images/showcase/gov-support.webp"
+  },
+  {
+    "category": "문화·창작",
+    "title": "AFTERGLOW",
+    "type": "사진 갤러리",
+    "description": "대표 사진을 화면 가득 보여주고 전체 앨범으로 연결해요.",
+    "href": "https://album-gallery-eta.vercel.app/",
+    "image": "/images/showcase/album-gallery.webp"
+  },
+  {
+    "category": "가게·기업",
+    "title": "가위닥터 사사끼",
+    "type": "수리 서비스",
+    "description": "장인의 작업 사진과 택배 접수 방법으로 수리 과정을 소개해요.",
+    "href": "https://groompick-kappa.vercel.app/",
+    "image": "/images/showcase/groompick.webp"
+  },
+  {
+    "category": "교육·실습",
+    "title": "WordPop",
+    "type": "영어 학습",
+    "description": "단어 검색에 발음 듣기와 게임을 연결해요.",
+    "href": "https://wordpop-web.vercel.app/",
+    "image": "/images/showcase/wordpop-web.webp"
+  },
+  {
+    "category": "생활·도구",
+    "title": "하루",
+    "type": "시작 페이지",
+    "description": "검색창과 자주 쓰는 서비스를 한 화면에 배치했어요.",
+    "href": "https://haru-portal.vercel.app/",
+    "image": "/images/showcase/haru-portal.webp"
+  },
+  {
+    "category": "가게·기업",
+    "title": "온기담은 고구마",
+    "type": "산지 직송",
+    "description": "농장 영상과 수확 일정을 보여주고 주문을 받아요.",
+    "href": "https://sweet-potato-shop.vercel.app/",
+    "image": "/images/showcase/sweet-potato-shop.webp"
+  },
+  {
+    "category": "검색·추천",
+    "title": "Zipfinder",
+    "type": "부동산 검색",
+    "description": "거래 유형을 고르고 관심 매물을 모아볼 수 있어요.",
+    "href": "https://zipfinder-ten.vercel.app/",
+    "image": "/images/showcase/zipfinder.webp"
+  },
+  {
+    "category": "문화·창작",
+    "title": "겨울의 안부",
+    "type": "시즌 인사장",
+    "description": "겨울 풍경과 짧은 문구로 연말 인사장을 꾸몄어요.",
+    "href": "https://winter-wishes-silk.vercel.app/",
+    "image": "/images/showcase/winter-wishes.webp"
+  },
+  {
+    "category": "가게·기업",
+    "title": "바른골프피팅센터 동래점",
+    "type": "매장 안내",
+    "description": "피팅 과정부터 매장 위치와 상담 예약까지 안내해요.",
+    "href": "https://barun-fitting-dongnae.vercel.app/",
+    "image": "/images/showcase/barun-fitting-dongnae.webp"
+  },
+  {
+    "category": "교육·실습",
+    "title": "Interview English Lab",
+    "type": "영어 면접",
+    "description": "면접 질문에 맞춰 영어로 답하는 연습을 단계별로 안내해요.",
+    "href": "https://interview-english-two.vercel.app/",
+    "image": "/images/showcase/interview-english.webp"
+  },
+  {
+    "category": "검색·추천",
+    "title": "PC픽",
+    "type": "제품 비교",
+    "description": "예산과 해상도에 따라 PC 사양과 가격을 비교해요.",
+    "href": "https://pcpik.vercel.app/",
+    "image": "/images/showcase/pcpik.webp"
+  },
+  {
+    "category": "가게·기업",
+    "title": "커사맨웍스",
+    "type": "기업 홈페이지",
+    "description": "홈페이지 제작 사례와 교육 서비스를 소개하고 문의로 연결해요.",
+    "href": "https://cursaman-works.vercel.app/",
+    "image": "/images/showcase/cursaman-works.webp"
+  },
+  {
+    "category": "검색·추천",
+    "title": "우리 동네 맛집",
+    "type": "지역 검색",
+    "description": "음식 종류별 버튼으로 사직동 맛집과 카페를 찾아요.",
+    "href": "https://local-food-beta.vercel.app/",
+    "image": "/images/showcase/local-food.webp"
+  },
+  {
+    "category": "문화·창작",
+    "title": "Screen Year",
+    "type": "연도별 순위",
+    "description": "연도를 선택해 당시 인기 영화와 드라마를 돌아봐요.",
+    "href": "https://screen-year.vercel.app/",
+    "image": "/images/showcase/screen-year.webp"
+  },
+  {
+    "category": "교육·실습",
+    "title": "AutoSites",
+    "type": "홈페이지 제작",
+    "description": "홈페이지 수정부터 GitHub와 Vercel 배포까지 소개해요.",
+    "href": "https://ai-edu-steel.vercel.app/",
+    "image": "/images/showcase/ai-edu.webp",
+    "versions": [
+      "https://autosites-drab.vercel.app/",
+      "https://autosites-jd3d.vercel.app/"
+    ]
+  },
+  {
+    "category": "생활·도구",
+    "title": "My Life Log",
+    "type": "개인 기록",
+    "description": "글과 사진, 영상을 날짜별로 모아 달력에서 찾아봐요.",
+    "href": "https://my-life-log-two.vercel.app/",
+    "image": "/images/showcase/my-life-log.webp",
+    "versions": [
+      "https://my-life-theta-two.vercel.app/"
+    ]
+  },
+  {
+    "category": "가게·기업",
+    "title": "인지아이앤에스",
+    "type": "제조 기술",
+    "description": "스마트팩토리 기술과 기업 대상 컨설팅을 분야별로 소개해요.",
+    "href": "https://ingins-5b3f.vercel.app/",
+    "image": "/images/showcase/ingins-5b3f.webp"
+  },
+  {
+    "category": "검색·추천",
+    "title": "오늘 뭐 빌리지?",
+    "type": "도서 추천",
+    "description": "기분과 읽을 시간을 고르면 가까운 도서관의 책을 추천해요.",
+    "href": "https://what-to-borrow.vercel.app/",
+    "image": "/images/showcase/what-to-borrow.webp"
+  },
+  {
+    "category": "문화·창작",
+    "title": "AI Video Studio",
+    "type": "드라마 기획",
+    "description": "작품 기획부터 캐릭터와 장면 구성까지 작업 순서를 보여줘요.",
+    "href": "https://drama-frame-studio.vercel.app/",
+    "image": "/images/showcase/drama-frame-studio.webp"
+  },
+  {
+    "category": "교육·실습",
+    "title": "한국안전교육",
+    "type": "교육 일정",
+    "description": "안전교육 일정과 준비물, 교육장 위치를 안내하는 예시예요.",
+    "href": "https://korea-safety-web.vercel.app/",
+    "image": "/images/showcase/korea-safety-web.webp"
+  },
+  {
+    "category": "생활·도구",
+    "title": "싱글벙글 스크린골프회",
+    "type": "동호회",
+    "description": "정기 모임 일정과 회원 가입 안내를 한곳에 모았어요.",
+    "href": "https://singgeulbeonggeul-golf.vercel.app/",
+    "image": "/images/showcase/singgeulbeonggeul-golf.webp"
+  },
+  {
+    "category": "검색·추천",
+    "title": "movie-finder",
+    "type": "영화 검색",
+    "description": "장르별 탐색과 예고편, 스트리밍 정보를 연결해요.",
+    "href": "https://movie-finder-psi-eight.vercel.app/",
+    "image": "/images/showcase/movie-finder.webp"
+  },
+  {
+    "category": "교육·실습",
+    "title": "AI Playground",
+    "type": "AI 실험",
+    "description": "AI 학습 자료와 직접 만든 실험을 함께 소개해요.",
+    "href": "https://ai-playground-lovat-nu.vercel.app/",
+    "image": "/images/showcase/ai-playground.webp"
+  },
+  {
+    "category": "생활·도구",
+    "title": "돌봄 준비 안내서",
+    "type": "돌봄·요양",
+    "description": "센터 개설과 자격증 준비 과정을 영상과 체크리스트로 정리했어요.",
+    "href": "https://dolbom-guide.vercel.app/",
+    "image": "/images/showcase/dolbom-guide.webp",
+    "versions": [
+      "https://dolbom-guide-jxnq.vercel.app/"
+    ]
+  },
+  {
+    "category": "문화·창작",
+    "title": "Little moments",
+    "type": "이미지 컬렉션",
+    "description": "하나의 사진을 여러 스타일로 보여주고 즐겨찾기를 제공해요.",
+    "href": "https://my-charter.vercel.app/",
+    "image": "/images/showcase/my-charter.webp"
+  },
+  {
+    "category": "검색·추천",
+    "title": "MatZip Map",
+    "type": "지도 검색",
+    "description": "음식점을 검색하고 카카오맵에서 위치를 확인해요.",
+    "href": "https://local-72g1.vercel.app/",
+    "image": "/images/showcase/local-72g1.webp"
+  },
+  {
+    "category": "교육·실습",
+    "title": "what-to-db",
+    "type": "데이터베이스",
+    "description": "회원가입 기능을 만들면서 Supabase 사용법을 익혀요.",
+    "href": "https://what-to-db.vercel.app/",
+    "image": "/images/showcase/what-to-db.webp"
+  },
+  {
+    "category": "가게·기업",
+    "title": "TECHCARE",
+    "type": "기술 지원",
+    "description": "복합기 오류 코드와 증상으로 해결 방법을 찾도록 도와줘요.",
+    "href": "https://tech-seven-gamma.vercel.app/",
+    "image": "/images/showcase/tech.webp"
+  },
+  {
+    "category": "검색·추천",
+    "title": "오늘 뭐하지?",
+    "type": "활동 추천",
+    "description": "날씨와 지역, 취향에 맞춰 오늘의 일정을 추천해요.",
+    "href": "https://today-what-pi.vercel.app/",
+    "image": "/images/showcase/today-what.webp"
+  },
+  {
+    "category": "문화·창작",
+    "title": "무비픽",
+    "type": "영화 탐색",
+    "description": "인기 영화를 큰 포스터로 소개하고 관심 작품을 보관해요.",
+    "href": "https://movie-delta-liard.vercel.app/",
+    "image": "/images/showcase/movie.webp"
+  },
+  {
+    "category": "교육·실습",
+    "title": "EDU 웹개발",
+    "type": "온라인 강의",
+    "description": "웹 기초부터 React와 실제 배포까지 단계별로 배워요.",
+    "href": "https://edu-two-indol.vercel.app/",
+    "image": "/images/showcase/edu.webp"
+  },
+  {
+    "category": "생활·도구",
+    "title": "my-hub",
+    "type": "정보 포털",
+    "description": "자주 쓰는 도구와 프로젝트를 작업별로 모아봐요.",
+    "href": "https://my-hub-swart.vercel.app/",
+    "image": "/images/showcase/my-hub.webp"
+  },
+  {
+    "category": "교육·실습",
+    "title": "AX START",
+    "type": "AI 입문",
+    "description": "AI 용어를 익히고 첫 프로젝트 문서를 완성해요.",
+    "href": "https://aiterminology-rho.vercel.app/",
+    "image": "/images/showcase/aiterminology.webp"
+  },
+  {
+    "category": "검색·추천",
+    "title": "Trippik",
+    "type": "여행 계획",
+    "description": "날씨와 관광 정보, 지도를 활용해 부산 여행 일정을 만들어요.",
+    "href": "https://cursaman.github.io/trippik/",
+    "image": "/images/showcase/trippik.png"
+  },
+  {
+    "category": "교육·실습",
+    "title": "처음 만드는 AI 웹사이트",
+    "type": "제작 실습",
+    "description": "아이디어부터 배포까지 초보자용 실습을 10단계로 따라가요.",
+    "href": "https://homepages-rosy.vercel.app/",
+    "image": "/images/showcase/homepages.webp"
+  },
+  {
+    "category": "교육·실습",
+    "title": "what-to-AI",
+    "type": "개발 가이드",
+    "description": "기획부터 기능 연결과 배포까지 8단계로 안내해요.",
+    "href": "https://what-to-ai.vercel.app/",
+    "image": "/images/showcase/what-to-ai.webp"
+  },
+  {
+    "category": "교육·실습",
+    "title": "AI Together",
+    "type": "실습 모임",
+    "description": "참여자 작품과 수업 내용을 보여주고 교습 신청으로 연결해요.",
+    "href": "https://ai-together-mu.vercel.app/",
+    "image": "/images/showcase/ai-together.webp"
+  }
+]
