@@ -32,7 +32,7 @@ export default async function ApplyPage({ params }: { params: Promise<{ id: stri
             <span aria-hidden="true">{meeting.icon}</span>
             <div><small>{meeting.category} · {meeting.status}</small><h2>{meeting.title}</h2><p>{meeting.date} · {meeting.time}<br />{meeting.location}</p></div>
           </article>
-          <ul><li>1회 참가비 {meeting.fee} · 음료 개별 결제</li><li>준비물: {meeting.supplies}</li><li>현재 {meeting.applicants}명 신청 · 정원 {meeting.capacity}명</li></ul>
+          <ul><li>1회 참가비 {meeting.fee}</li><li>준비물: {meeting.supplies}</li><li>현재 {meeting.applicants}명 신청 · 정원 {meeting.capacity}명</li></ul>
           <Link className={styles.paymentLink} href="/payment">회당 참가비·입금 안내 확인하기 →</Link>
         </section>
         <section className={styles.formCard} aria-labelledby="form-title">

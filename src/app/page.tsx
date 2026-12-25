@@ -1,5 +1,5 @@
 import ShowcaseGallery from "./showcase-gallery";
-import { daangnUrl, lessonSchedule } from "@/lib/lesson-info";
+import { daangnUrl, lessonSchedule, venue, mapUrl } from "@/lib/lesson-info";
 import Image from "next/image";
 import Link from "next/link";
 import HeroSwiper from "./hero-swiper";
@@ -127,7 +127,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="proof-strip" aria-label="모임 핵심 정보"><span><b>1:1 교습</b>내 사업에 맞춰 실습</span><span><b>매일 두 시간대</b>오전 10시 · 오후 3시</span><span><b>개인 노트북</b>충전기와 함께 준비</span><span><b>부산 교대 인근</b>커피긱스 2층 8인룸</span></section>
+      <section className="proof-strip" aria-label="모임 핵심 정보"><span><b>1:1 교습</b>내 사업에 맞춰 실습</span><span><b>매일 두 시간대</b>오전 10시 · 오후 3시</span><span><b>개인 노트북</b>충전기와 함께 준비</span><span><b><a href="#location">{venue.name} ↓</a></b>사직역 도보 약 10분</span></section>
 
       <section className="story-section conversion-story" aria-labelledby="story-title"><div><p>교습 소개</p><h2 id="story-title">배운 내용을 바로,<br />내 가게 홍보에.</h2><p>가게 소개와 상품·서비스 사진을 가져오세요. 고객이 궁금해하는 내용을 블로그 글로 쓰고, 서비스·위치·문의 방법이 담긴 홈페이지를 직접 만듭니다. 완성 후에도 내용을 수정하고 운영하는 방법을 함께 익힙니다.</p><Link className="button button-primary" href="/reviews">모임 참여 후기 보기 →</Link></div><div className="story-images">
         <picture>
@@ -192,7 +192,29 @@ export default async function Home() {
 
       <ShowcaseGallery />
 
-      <section className="visit-section" aria-labelledby="visit-title"><div><p>장소와 준비물</p><h2 id="visit-title">좋아하는 음료와 함께,<br />AI로 만들어봐요.</h2><ul><li><strong>장소</strong><span>부산 교대 인근 커피긱스 2층 8인룸</span></li><li><strong>카페 이용</strong><span>음료는 각자 주문하고 개별 결제</span></li><li><strong>교습 문의</strong><span>참가비와 예약 가능 시간은 당근에서 확인</span></li><li><strong>준비물</strong><span>개인 노트북·충전기·가게 소개·상품 사진</span></li></ul><Link className="text-link" href="/contact">장소와 이용 안내 자세히 보기 →</Link></div><figure className="visit-menu"><Image src="/images/coffee-geeks-menu.jpg" alt="커피긱스 커피와 음료 메뉴판" width={900} height={742} sizes="(max-width: 900px) calc(100vw - 40px), 44vw" /><figcaption><strong>커피긱스 메뉴</strong><span>메뉴와 가격은 방문 시점에 따라 달라질 수 있습니다.</span></figcaption></figure></section>
+      <section id="location" className="visit-section" aria-labelledby="visit-title">
+        <div>
+          <p>교육 장소 및 교통 안내</p>
+          <h2 id="visit-title">{venue.name}</h2>
+          <ul>
+            <li><strong>주소</strong><span>{venue.address}</span></li>
+            <li><strong>위치</strong><span>{venue.landmark}</span></li>
+            <li><strong>지하철</strong><span>{venue.transit}</span></li>
+            <li><strong>주차</strong><span>{venue.parking} <Link className="text-link" href="/contact#parking">차량 제한 확인 →</Link></span></li>
+            <li><strong>준비물</strong><span>개인 노트북·충전기·가게 소개·상품 사진</span></li>
+          </ul>
+          <div className="venue-links">
+            <a className="text-link" href={mapUrl} target="_blank" rel="noreferrer">카카오맵 보기 ↗</a>
+            <Link className="text-link" href="/contact">교습 문의 및 이용 안내 →</Link>
+          </div>
+        </div>
+        <a className="visit-menu" href={venue.website} target="_blank" rel="noreferrer">
+          <figure>
+            <Image src="/images/btm-classroom.webp" alt="BTM 빌딩 8층 강의실의 노트북과 빔프로젝터" width={1600} height={1200} sizes="(max-width: 900px) 94vw, 44vw" />
+            <figcaption><strong>BTM 빌딩 안내 홈페이지 ↗</strong><span>8층 실습 공간 · 빔프로젝터와 와이파이 이용 가능</span></figcaption>
+          </figure>
+        </a>
+      </section>
       <section className="final-cta" aria-labelledby="final-cta-title"><p>1:1 교습 예약</p><h2 id="final-cta-title">내 가게 홍보,<br />직접 시작해볼까요?</h2><span>블로그 글 한 편부터 홈페이지까지, 지금 필요한 작업부터 시작하세요. 필요한 경험과 준비 사항은 참여 전에 안내합니다.</span><div><a href={daangnUrl} target="_blank" rel="noreferrer">당근에서 1:1 교습 신청 ↗</a></div></section>
     </main>
     <div className="mobile-apply-bar"><div><small>{lessonSchedule}</small><strong>1:1 교습</strong></div><a href={daangnUrl} target="_blank" rel="noreferrer">당근에서 신청 ↗</a></div>

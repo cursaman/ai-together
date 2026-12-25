@@ -1,3 +1,4 @@
+import { venue } from "@/lib/lesson-info";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -75,7 +76,8 @@ export default async function MeetingDetailPage({ params }: MeetingDetailPagePro
             <dl className={styles.quickInfo}>
               <div><dt>📅 날짜</dt><dd>{meeting.date}</dd></div>
               <div><dt>🕒 시간</dt><dd>{meeting.time}</dd></div>
-              <div><dt>📍 장소</dt><dd>{meeting.location}</dd></div>
+              <div><dt>📍 모임 장소</dt><dd>{meeting.location}</dd></div>
+              <div><dt>1:1 교습</dt><dd><Link href="/#location">{venue.name} · 교통 안내 →</Link></dd></div>
               <div><dt>🎒 준비물</dt><dd>{meeting.supplies}</dd></div>
             </dl>
           </div>
@@ -106,7 +108,7 @@ export default async function MeetingDetailPage({ params }: MeetingDetailPagePro
             </section>
 
             <section className={styles.notice} aria-labelledby="notice-title">
-              <span aria-hidden="true">☕</span><div><h2 id="notice-title">가게 자료와 노트북을 준비해주세요</h2><p>참가비는 회당 10,000원입니다. 음료는 각자 주문하고 카페에 직접 결제해주세요. 가게 소개·상품 사진·개인 노트북과 충전기를 준비하고, 프로젝트 모임은 이전 진행 내용과 준비 사항을 참여 전에 확인해주세요.</p></div>
+              <span aria-hidden="true">💻</span><div><h2 id="notice-title">가게 자료와 노트북을 준비해주세요</h2><p>참가비는 회당 10,000원입니다. 가게 소개·상품 사진·개인 노트북과 충전기를 준비하고, 프로젝트 모임은 이전 진행 내용과 준비 사항을 참여 전에 확인해주세요.</p></div>
             </section>
           </div>
 
@@ -114,7 +116,7 @@ export default async function MeetingDetailPage({ params }: MeetingDetailPagePro
             <p className={styles.cardLabel}>{meeting.status}</p>
             <div className={styles.seats}><strong>{isUpcoming ? "곧 모집을 시작해요" : isClosed ? "신청이 마감됐어요" : `${remainingSeats}자리 남았어요`}</strong><span>{meeting.applicants}명 신청 · 정원 {meeting.capacity}명</span></div>
             <div className={styles.progress} aria-label={`정원 ${percentage}% 신청`}><span style={{ width: `${percentage}%` }} /></div>
-            <dl><div><dt>회당 참가비</dt><dd>{meeting.fee} · 음료 별도</dd></div><div><dt>난이도</dt><dd>{meeting.difficulty}</dd></div><div><dt>준비물</dt><dd>{meeting.supplies}</dd></div></dl>
+            <dl><div><dt>회당 참가비</dt><dd>{meeting.fee}</dd></div><div><dt>난이도</dt><dd>{meeting.difficulty}</dd></div><div><dt>준비물</dt><dd>{meeting.supplies}</dd></div></dl>
             {isUpcoming || isClosed ? (
               <button type="button" disabled>{isUpcoming ? "모집 예정이에요" : "모집이 마감됐어요"}</button>
             ) : (

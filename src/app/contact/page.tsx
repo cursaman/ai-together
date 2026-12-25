@@ -1,13 +1,49 @@
-import { daangnUrl, lessonSchedule } from "@/lib/lesson-info";
+import Image from "next/image";
+import { daangnUrl, lessonSchedule, venue, mapUrl } from "@/lib/lesson-info";
 import type { Metadata } from "next";
 import { InfoShell } from "../info-shell";
 import SubpageHero from "../subpage-hero";
 import styles from "../info-page.module.css";
 
-export const metadata: Metadata = { title: "문의·장소 안내 | AI Together", description: "가게 홍보를 위한 AI 실습 모임의 장소, 참가비와 참여 문의를 안내합니다." };
+export const metadata: Metadata = { title: "문의·장소 안내 | AI Together", description: "BTM 빌딩 8층에서 진행하는 AI 교습의 위치, 교통편과 주차 방법을 안내합니다." };
 
-const mapUrl = "https://map.kakao.com/link/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%97%B0%EC%A0%9C%EA%B5%AC%20%EA%B5%90%EB%8C%80%EB%A1%9C24%EB%B2%88%EA%B8%B8%207";
 
 export default function ContactPage() {
-  return <InfoShell><main className={styles.main} id="main-content"><SubpageHero eyebrow="CONTACT & LOCATION" title={<>궁금한 점은 편하게<br />물어보세요.</>} description="1:1 교습은 매일 오전 10시와 오후 3시에 진행합니다. 만들고 싶은 블로그나 홈페이지, 희망 날짜와 시간을 당근 모임에 알려주세요." image="/images/workshop-refresh/contact.jpg" imageAlt="노트북 가방을 메고 동네 카페 입구로 들어가는 방문자" /><section className={styles.section} aria-labelledby="contact-title"><p className={styles.sectionKicker}>INFORMATION</p><h2 id="contact-title">문의와 장소 안내</h2><div className={styles.contactGrid}><article className={styles.card}><span aria-hidden="true">💬</span><h3>당근 모임 문의</h3><p>참가비와 예약 가능한 시간을 당근에서 확인하세요.</p><div className={styles.actions}><a className={styles.primary} href={daangnUrl} target="_blank" rel="noreferrer">당근에서 신청하기 ↗</a></div></article><article className={styles.card}><span aria-hidden="true">📍</span><h3>커피긱스 2층 8인룸</h3><address>부산광역시 연제구 교대로24번길 7<br />부산교육대학교 인근 · 건물 주차 가능</address><ul><li>1:1 교습 · {lessonSchedule}</li><li>음료는 각자 주문하고 개별 결제</li><li>개인 노트북·충전기·가게 소개와 사진 지참</li></ul><div className={styles.actions}><a className={styles.secondary} href={mapUrl} target="_blank" rel="noreferrer">카카오맵 보기 ↗</a></div></article></div></section><section className={styles.section} aria-labelledby="faq-title"><p className={styles.sectionKicker}>FAQ</p><h2 id="faq-title">자주 묻는 질문</h2><div className={styles.faq}><details><summary>AI나 코딩을 몰라도 되나요?</summary><p>괜찮습니다. 주제 실습부터 참여할 수 있습니다. 프로젝트 모임은 필요한 경험과 이전 진행 내용을 당근 모임에서 먼저 확인해주세요.</p></details><details><summary>카페에서 별도로 주문해야 하나요?</summary><p>네. 원하는 음료를 각자 주문하고 카페에 직접 결제해주세요.</p></details><details><summary>무엇을 가져가야 하나요?</summary><p>개인 노트북과 충전기, 가게 소개와 상품·서비스 사진을 준비해주세요. 가격, 위치, 문의 방법과 기존 블로그·홈페이지 주소가 있으면 함께 가져오세요.</p></details><details><summary>홍보를 대신 해주는 곳인가요?</summary><p>대행 서비스가 아니라, 내 사업 자료로 블로그와 홈페이지를 직접 만들고 수정하는 실습 모임입니다. 매출이나 검색 상위 노출을 보장하지 않습니다. 도구 유료 요금이나 도메인 비용이 필요한 경우 사용 전에 확인합니다.</p></details><details><summary>주차할 수 있나요?</summary><p>건물 주차가 가능합니다. 당일 상세한 이용 방법은 현장에서 안내합니다.</p></details><details><summary>언제 교습을 받을 수 있나요?</summary><p>{lessonSchedule}에 진행합니다. 예약 가능 여부는 당근에서 확인해주세요.</p></details></div></section></main></InfoShell>;
+  return <InfoShell><main className={styles.main} id="main-content"><SubpageHero eyebrow="CONTACT & LOCATION" title={<>궁금한 점은 편하게<br />물어보세요.</>} description="1:1 교습은 매일 오전 10시와 오후 3시에 진행합니다. 만들고 싶은 블로그나 홈페이지, 희망 날짜와 시간을 당근 모임에 알려주세요." image="/images/btm-projector.webp" imageAlt="강의실 벽에 노트북 화면을 비추는 빔프로젝터" /><section className={styles.section} aria-labelledby="contact-title"><p className={styles.sectionKicker}>INFORMATION</p><h2 id="contact-title">문의와 장소 안내</h2><div className={styles.contactGrid}><article className={styles.card}><span aria-hidden="true">💬</span><h3>당근 모임 문의</h3><p>참가비와 예약 가능한 시간을 당근에서 확인하세요.</p><div className={styles.actions}><a className={styles.primary} href={daangnUrl} target="_blank" rel="noreferrer">당근에서 신청하기 ↗</a></div></article><article className={styles.card}><span aria-hidden="true">📍</span><h3>{venue.name}</h3>
+          <address>{venue.address}<br />{venue.landmark}</address>
+          <ul>
+            <li>{venue.transit}</li>
+            <li>{venue.parking} · <a href="#parking">차량 제한 보기 ↓</a></li><li>와이파이 접속 방법은 강의실에서 안내받으세요.</li>
+            <li>1:1 교습 · {lessonSchedule}</li>
+            <li>개인 노트북·충전기·가게 소개와 사진 지참</li>
+          </ul>
+          <div className={styles.actions}>
+            <a className={styles.primary} href={venue.website} target="_blank" rel="noreferrer">건물 안내 홈페이지 ↗</a>
+            <a className={styles.secondary} href={mapUrl} target="_blank" rel="noreferrer">카카오맵 보기 ↗</a>
+          </div>
+        </article></div></section>
+      <section className={styles.section} id="parking" aria-labelledby="parking-title">
+        <p className={styles.sectionKicker}>PARKING</p>
+        <h2 id="parking-title">주차타워 이용 안내</h2>
+        <div className={styles.contactGrid}>
+          <article className={styles.card}>
+            <h3>차량 크기와 무게를 확인하세요</h3>
+            <p>BTM 빌딩은 직접 입출고하는 기계식 주차장입니다. 입구 안내판에 표시된 제한은 다음과 같습니다.</p>
+            <ul>
+              <li>길이 5,205mm 이하</li>
+              <li>너비 2,100mm 이하</li>
+              <li>높이 1,850mm 이하</li>
+              <li>중량 2,200kg 이하</li>
+            </ul>
+            <h3>진입 불가 안내 차량</h3>
+            <p>GV80, 팰리세이드, 모하비, 카니발, 베라크루즈, 쌍용 스포츠 모델</p>
+            <p>방문 당일 현장 안내판을 우선 확인해 주세요. 설비가 작동하는 동안에는 차량 리모컨을 사용하지 마세요.</p>
+          </article>
+          <a className={styles.parkingPhoto} href="/images/btm-parking.webp" target="_blank" rel="noreferrer">
+            <Image src="/images/btm-parking.webp" alt="BTM 빌딩 기계식 주차장 입구와 차량 규격 안내판" width={1600} height={2133} sizes="(max-width: 760px) 90vw, 520px" />
+            주차장 입구 사진 크게 보기 ↗
+          </a>
+        </div>
+      </section>
+      <section className={styles.section} aria-labelledby="faq-title"><p className={styles.sectionKicker}>FAQ</p><h2 id="faq-title">자주 묻는 질문</h2><div className={styles.faq}><details><summary>AI나 코딩을 몰라도 되나요?</summary><p>괜찮습니다. 주제 실습부터 참여할 수 있습니다. 프로젝트 모임은 필요한 경험과 이전 진행 내용을 당근 모임에서 먼저 확인해주세요.</p></details><details><summary>지하철로 어떻게 가나요?</summary><p>{venue.transit} 거리입니다. {venue.landmark}에 있는 {venue.name}으로 오세요.</p></details><details><summary>무엇을 가져가야 하나요?</summary><p>개인 노트북과 충전기, 가게 소개와 상품·서비스 사진을 준비해주세요. 가격, 위치, 문의 방법과 기존 블로그·홈페이지 주소가 있으면 함께 가져오세요.</p></details><details><summary>홍보를 대신 해주는 곳인가요?</summary><p>대행 서비스가 아니라, 내 사업 자료로 블로그와 홈페이지를 직접 만들고 수정하는 실습 모임입니다. 매출이나 검색 상위 노출을 보장하지 않습니다. 도구 유료 요금이나 도메인 비용이 필요한 경우 사용 전에 확인합니다.</p></details><details><summary>주차할 수 있나요?</summary><p>BTM 빌딩의 타워형 기계식 주차장을 이용하실 수 있습니다. 직접 주차하는 방식입니다.</p></details><details><summary>언제 교습을 받을 수 있나요?</summary><p>{lessonSchedule}에 진행합니다. 예약 가능 여부는 당근에서 확인해주세요.</p></details></div></section></main></InfoShell>;
 }

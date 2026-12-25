@@ -204,6 +204,10 @@ h1,h2,h3 { text-wrap:balance; }
 .visit-section li strong { color:var(--green); }.visit-section li span { color:var(--muted); }
 .visit-visual { min-height:330px; padding:44px; border-radius:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; background:var(--green-pale); text-align:center; }
 .visit-visual span { font-size:4rem; }.visit-visual strong { margin-top:14px; font-family:var(--font-display),"Noto Serif KR",serif; font-size:1.8rem; }.visit-visual small { margin-top:8px; color:var(--muted); }
+#location { scroll-margin-top:80px; word-break:keep-all; }
+.venue-links { display:flex; flex-wrap:wrap; gap:12px 24px; }
+.visit-menu figure { margin:0; }
+.visit-menu:hover strong { color:var(--green); text-decoration:underline; }
 .visit-menu { margin:0; overflow:hidden; border:1px solid var(--line); border-radius:16px; background:white; box-shadow:var(--shadow); }
 .visit-menu img { width:100%; height:auto; display:block; }
 .visit-menu figcaption { padding:18px 20px; display:flex; flex-direction:column; gap:4px; }
