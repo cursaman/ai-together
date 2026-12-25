@@ -231,6 +231,7 @@ export default async function Home() {
             <li><strong>위치</strong><span>{venue.landmark}</span></li>
             <li><strong>지하철</strong><span>{venue.transit}</span></li>
             <li><strong>주차</strong><span>{venue.parking} <Link className="text-link" href="/contact#parking">차량 제한 확인 →</Link></span></li>
+            <li><strong>와이파이</strong><span>UBK 5G · <Link className="text-link" href="/contact#wifi">비밀번호 사진 보기 →</Link></span></li>
             <li><strong>준비물</strong><span>개인 노트북 필수 · 충전기 · 가게 소개와 상품 사진</span></li>
           </ul>
           <div className="venue-links">

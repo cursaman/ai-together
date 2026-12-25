@@ -14,7 +14,8 @@ export default function ContactPage() {
           <address>{venue.address}<br />{venue.landmark}</address>
           <ul>
             <li>{venue.transit}</li>
-            <li>{venue.parking} · <a href="#parking">차량 제한 보기 ↓</a></li><li>와이파이 접속 방법은 강의실에서 안내받으세요.</li>
+            <li>{venue.parking} · <a href="#parking">차량 제한 보기 ↓</a></li>
+            <li>와이파이 · <a href="#wifi">접속 정보 사진 보기 ↓</a></li>
             <li>{lessonFormats}</li>
             <li>{lessonSchedule} · 1회 2시간 · {tuition}</li>
             <li>개인 노트북 필수 · 충전기 지참</li>
@@ -24,6 +25,17 @@ export default function ContactPage() {
             <a className={styles.secondary} href={mapUrl} target="_blank" rel="noreferrer">카카오맵 보기 ↗</a>
           </div>
         </article></div></section>
+      <section className={styles.wifi} id="wifi" aria-labelledby="wifi-title">
+        <div>
+          <p className={styles.sectionKicker}>BTM 8F · WI-FI</p>
+          <h2 id="wifi-title">강의실 와이파이</h2>
+          <p>와이파이 목록에서 <strong>UBK 5G</strong>를 선택하고 사진의 <strong>PASS</strong> 옆에 있는 비밀번호를 입력하세요. 첫 글자는 영문 소문자 u입니다.</p>
+        </div>
+        <a href="/images/btm-wifi.webp" target="_blank" rel="noopener noreferrer">
+          <Image src="/images/btm-wifi.webp" alt="UBK 5G 와이파이 이름과 접속 비밀번호가 적힌 라벨" width={1360} height={376} unoptimized />
+          접속 정보 사진 크게 보기 ↗
+        </a>
+      </section>
       <section className={styles.section} id="parking" aria-labelledby="parking-title">
         <p className={styles.sectionKicker}>PARKING</p>
         <h2 id="parking-title">주차타워 이용 안내</h2>
