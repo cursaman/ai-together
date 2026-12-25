@@ -1,3 +1,4 @@
+import { Audience, Costs, FAQ } from "./student-guide";
 import SearchLesson from "./search-lesson";
 import StudioIcon from "./studio-icon";
 import Instructor from "./instructor";
@@ -133,6 +134,8 @@ export default async function Home() {
 
       <section className="proof-strip" aria-label="모임 핵심 정보"><span><StudioIcon name="group" /><b>초급 그룹 · 중급 1:1</b>실습 중심 교육</span><span><StudioIcon name="wallet" /><b>1회 {tuition}</b>수업당 2시간</span><span><StudioIcon name="laptop" /><b>개인 노트북 필수</b>충전기 지참</span><span><StudioIcon name="pin" /><b><a href="#location">{venue.name} ↓</a></b>사직역 도보 약 10분</span></section>
 
+      <Audience />
+
       <section className="paths" id="courses" aria-labelledby="courses-title">
         <div className="market-heading"><div><p>교육과정</p><h2 id="courses-title">어디서 시작할까요?</h2></div>
           <a href="#examples">과정별 제작 예시 보기 ↓</a>
@@ -145,9 +148,10 @@ export default async function Home() {
             <p>홈페이지가 처음이라면 가게 소개와 사진부터 준비하세요. AI에 원하는 화면을 설명하고 직접 수정하면서 배웁니다.</p>
             <ul>
               <li>메뉴와 페이지 구성, AI에게 요청할 문장 작성</li>
-              <li>사진·문구·색상 수정과 모바일 화면 점검</li>
+              <li>AI로 배너 이미지 만들기, 문구 수정과 모바일 점검</li>
               <li>GitHub에 저장하고 Vercel에 배포한 뒤 도메인 연결</li>
               <li>SEO·GEO 기초와 구글·네이버 검색 등록 실습</li>
+              <li>명함용 QR코드 제작, 홈페이지 수정과 백업·복구</li>
             </ul>
             <p><b>실습 예시</b> 가게 소개, 메뉴판, 오시는 길이 담긴 홈페이지</p>
             <div className="course-links"><Link href="/guide#basic">초급 학습 순서 →</Link><a href={daangnUrl} target="_blank" rel="noreferrer">당근에서 초급반 신청 ↗</a></div>
@@ -172,6 +176,7 @@ export default async function Home() {
       </section>
 
       <SearchLesson />
+      <Costs />
 
       <div className="course-panel">
         <section className="course-compare" id="lesson-guide" aria-labelledby="compare-title">
@@ -255,6 +260,8 @@ export default async function Home() {
       <Instructor />
 
       {reviews.length > 0 ? <section className="home-reviews trust-reviews" aria-labelledby="home-reviews-title"><div className="market-heading"><div><p>REAL REVIEWS</p><h2 id="home-reviews-title">참여자가 직접 들려준 이야기</h2><span>공개에 동의한 실제 참여 후기만 소개합니다.</span></div><Link href="/reviews">전체 후기 보기 →</Link></div><div className="home-review-grid">{reviews.map((review)=><article key={review.id}>{review.result_image_url?<div className="home-review-image" role="img" aria-label={`${review.nickname}님의 결과물`} style={{backgroundImage:`url(${review.result_image_url})`}}/>:<span className="home-review-quote" aria-hidden="true">“</span>}<div><small>{review.ait_meetings?.title??"AI Together 모임"}</small><p>{review.content}</p><strong>{review.nickname}</strong></div></article>)}</div></section>:null}
+
+      <FAQ />
 
       <section id="location" className="visit-section" aria-labelledby="visit-title">
         <div>
