@@ -1,4 +1,4 @@
-import { tuition, lessonSchedule } from "@/lib/lesson-info";
+import { tuition, lessonFormats, lessonSchedule } from "@/lib/lesson-info";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InfoShell } from "../info-shell";
@@ -18,7 +18,7 @@ export default function PaymentPage() {
         <section className={styles.card} aria-labelledby="payment-title">
           <p className={styles.kicker}>2027년 수강료 안내</p>
           <h1 id="payment-title">내 가게 홍보 자료,<br />직접 만들어보기</h1>
-          <p className={styles.intro}>{lessonSchedule}에 초급·중급 실습 수업을 진행합니다. 수강료는 두 반 모두 동일합니다. 지난 모임은 해당 회차에 표시된 참가비를 확인하세요.</p>
+          <p className={styles.intro}>{lessonSchedule}에 초급·중급 실습 수업을 진행합니다. {lessonFormats} 지난 모임은 해당 회차에 표시된 참가비를 확인하세요.</p>
 
           <dl className={styles.summary}>
             <div><dt>참여 방식</dt><dd>날짜별 1회 신청</dd></div>

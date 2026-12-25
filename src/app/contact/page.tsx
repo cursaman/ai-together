@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { daangnUrl, lessonSchedule, tuition, venue, mapUrl } from "@/lib/lesson-info";
+import { daangnUrl, lessonFormats, lessonSchedule, tuition, venue, mapUrl } from "@/lib/lesson-info";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { InfoShell } from "../info-shell";
@@ -15,6 +15,7 @@ export default function ContactPage() {
           <ul>
             <li>{venue.transit}</li>
             <li>{venue.parking} · <a href="#parking">차량 제한 보기 ↓</a></li><li>와이파이 접속 방법은 강의실에서 안내받으세요.</li>
+            <li>{lessonFormats}</li>
             <li>{lessonSchedule} · 1회 2시간 · {tuition}</li>
             <li>개인 노트북 필수 · 충전기 지참</li>
           </ul>
@@ -46,5 +47,5 @@ export default function ContactPage() {
           </a>
         </div>
       </section>
-      <section className={styles.section} aria-labelledby="faq-title"><p className={styles.sectionKicker}>FAQ</p><h2 id="faq-title">자주 묻는 질문</h2><div className={styles.faq}><details><summary>AI나 코딩을 몰라도 되나요?</summary><p>괜찮습니다. 주제 실습부터 참여할 수 있습니다. 프로젝트 모임은 필요한 경험과 이전 진행 내용을 당근 모임에서 먼저 확인해주세요.</p></details><details><summary>지하철로 어떻게 가나요?</summary><p>{venue.transit} 거리입니다. {venue.landmark}에 있는 {venue.name}으로 오세요.</p></details><details><summary>무엇을 가져가야 하나요?</summary><p>개인 노트북과 충전기, 가게 소개와 상품·서비스 사진을 준비해주세요. 가격, 위치, 문의 방법과 기존 블로그·홈페이지 주소가 있으면 함께 가져오세요.</p></details><details><summary>홍보를 대신 해주는 곳인가요?</summary><p>대행 서비스가 아니라, 내 사업 자료로 블로그와 홈페이지를 직접 만들고 수정하는 실습 모임입니다. 매출이나 검색 상위 노출을 보장하지 않습니다. 도구 유료 요금이나 도메인 비용이 필요한 경우 사용 전에 확인합니다.</p></details><details><summary>주차할 수 있나요?</summary><p>BTM 빌딩의 타워형 기계식 주차장을 이용하실 수 있습니다. 직접 주차하는 방식입니다.</p></details><details><summary>언제 교육을 받을 수 있나요?</summary><p>{lessonSchedule}에 진행합니다. 토요일은 오후 수업만 있습니다. 예약 가능 여부는 당근에서 확인해주세요.</p></details></div></section></main></InfoShell>;
+      <section className={styles.section} aria-labelledby="faq-title"><p className={styles.sectionKicker}>FAQ</p><h2 id="faq-title">자주 묻는 질문</h2><div className={styles.faq}><details><summary>초급과 중급은 어떻게 다른가요?</summary><p>{lessonFormats} 희망하는 반과 시간을 당근 모임에 알려주세요.</p></details><details><summary>AI나 코딩을 몰라도 되나요?</summary><p>네. 처음 배우시는 분은 초급 그룹 수업에서 기초부터 함께 실습할 수 있습니다.</p></details><details><summary>지하철로 어떻게 가나요?</summary><p>{venue.transit} 거리입니다. {venue.landmark}에 있는 {venue.name}으로 오세요.</p></details><details><summary>무엇을 가져가야 하나요?</summary><p>개인 노트북과 충전기, 가게 소개와 상품·서비스 사진을 준비해주세요. 가격, 위치, 문의 방법과 기존 블로그·홈페이지 주소가 있으면 함께 가져오세요.</p></details><details><summary>홍보를 대신 해주는 곳인가요?</summary><p>대행 서비스가 아니라, 내 사업 자료로 블로그와 홈페이지를 직접 만들고 수정하는 실습 모임입니다. 매출이나 검색 상위 노출을 보장하지 않습니다. 도구 유료 요금이나 도메인 비용이 필요한 경우 사용 전에 확인합니다.</p></details><details><summary>주차할 수 있나요?</summary><p>BTM 빌딩의 타워형 기계식 주차장을 이용하실 수 있습니다. 직접 주차하는 방식입니다.</p></details><details><summary>언제 교육을 받을 수 있나요?</summary><p>{lessonSchedule}에 진행합니다. 토요일은 오후 수업만 있습니다. 예약 가능 여부는 당근에서 확인해주세요.</p></details></div></section></main></InfoShell>;
 }

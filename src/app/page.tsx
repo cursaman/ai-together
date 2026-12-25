@@ -1,5 +1,5 @@
 import ShowcaseGallery from "./showcase-gallery";
-import { daangnUrl, lessonSchedule, timetable, tuition, venue, mapUrl } from "@/lib/lesson-info";
+import { daangnUrl, lessonFormats, lessonSchedule, timetable, tuition, venue, mapUrl } from "@/lib/lesson-info";
 import Image from "next/image";
 import Link from "next/link";
 import HeroSwiper from "./hero-swiper";
@@ -127,7 +127,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="proof-strip" aria-label="모임 핵심 정보"><span><b>실습 중심 교육</b>초급 · 중급</span><span><b>1회 {tuition}</b>수업당 2시간</span><span><b>개인 노트북 필수</b>충전기 지참</span><span><b><a href="#location">{venue.name} ↓</a></b>사직역 도보 약 10분</span></section>
+      <section className="proof-strip" aria-label="모임 핵심 정보"><span><b>초급 그룹 · 중급 1:1</b>실습 중심 교육</span><span><b>1회 {tuition}</b>수업당 2시간</span><span><b>개인 노트북 필수</b>충전기 지참</span><span><b><a href="#location">{venue.name} ↓</a></b>사직역 도보 약 10분</span></section>
 
       <section className="story-section conversion-story" aria-labelledby="story-title"><div><p>교육 소개</p><h2 id="story-title">배운 내용을 바로,<br />내 가게 홍보에.</h2><p>가게 소개와 상품·서비스 사진을 가져오세요. 고객이 궁금해하는 내용을 블로그 글로 쓰고, 서비스·위치·문의 방법이 담긴 홈페이지를 직접 만듭니다. 완성 후에도 내용을 수정하고 운영하는 방법을 함께 익힙니다.</p><Link className="button button-primary" href="/reviews">모임 참여 후기 보기 →</Link></div><div className="story-images">
         <picture>
@@ -149,7 +149,7 @@ export default async function Home() {
             <div>
               <p>2027년 · 실습 중심 교육</p>
               <h2 id="compare-title">교육 일정 및 수강료</h2>
-              <span>매주 수요일과 토요일에 초급·중급 수업을 진행합니다. 원하는 반과 시간을 골라 당근에서 신청하세요.</span>
+              <span>매주 수요일과 토요일에 수업을 엽니다. {lessonFormats}</span>
             </div>
             <Link href="/#location">교육 장소 보기 ↓</Link>
           </div>
@@ -161,7 +161,7 @@ export default async function Home() {
                   {classes.map(({ level, time }) => (
                     <div key={time}>
                       <dt><span className={level === "초급" ? "basic-level" : "mid-level"}>{level}</span></dt>
-                      <dd>{time}</dd>
+                      <dd>{time}<small>{level === "초급" ? "4명 내외 그룹 교육" : "별도 1:1 교습"}</small></dd>
                     </div>
                   ))}
                 </dl>

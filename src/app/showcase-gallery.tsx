@@ -36,10 +36,12 @@ export default function ShowcaseGallery() {
           <article key={site.href}>
             <a href={site.href} target="_blank" rel="noopener noreferrer">
               <div className="showcase-preview">
-                <Image src={site.image} alt="" fill unoptimized={site.image.endsWith(".webp")}
-                  sizes="(max-width: 600px) 95vw, (max-width: 900px) 45vw, 410px" />
+                {site.image ? <Image src={site.image} alt="" fill unoptimized={site.image.endsWith(".webp")}
+                  sizes="(max-width: 600px) 95vw, (max-width: 900px) 45vw, 410px" /> : (
+                  <div className="restricted-preview"><b>{site.title}</b><span>Vercel 접근 권한 필요</span></div>
+                )}
               </div>
-              <div className="showcase-top"><small>{site.type}</small><strong>사이트 보기 ↗</strong></div>
+              <div className="showcase-top"><small>{site.type}</small><strong>{site.image ? "사이트 보기" : "로그인 필요"} ↗</strong></div>
               <h3>{site.title}</h3>
               <p>{site.description}</p>
             </a>

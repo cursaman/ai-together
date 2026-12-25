@@ -1,4 +1,4 @@
-import { daangnUrl, lessonSchedule, tuition } from "@/lib/lesson-info";
+import { daangnUrl, lessonFormats, lessonSchedule, tuition } from "@/lib/lesson-info";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InfoShell } from "../info-shell";
@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "처음 오셨나요? | AI Together",
 
 const guides = [
   { icon: "🌱", title: "내 사업으로 시작해요", text: "소상공인·개인사업자가 내 가게의 소개 글, 블로그와 홈페이지를 직접 만드는 실습 모임입니다." },
-  { icon: "🧑‍🤝‍🧑", title: "직접 실습해요", text: "내 사업과 AI 사용 경험에 맞춰 필요한 작업을 실습합니다." },
+  { icon: "🧑‍🤝‍🧑", title: "수준에 맞게 배워요", text: lessonFormats },
   { icon: "🛠️", title: "직접 운영해봐요", text: "서비스·가격·위치·문의 방법을 정리하고, 홍보 글과 홈페이지를 만든 뒤 직접 내용을 수정합니다." },
   { icon: "💬", title: "편하게 질문하세요", text: "질문과 실습은 당일 모임 시간에 함께 진행합니다. 프로젝트 모임은 이전 진행 내용과 준비 사항을 사전에 확인해주세요." },
 ];

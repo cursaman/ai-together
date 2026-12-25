@@ -331,3 +331,9 @@ body { background-image: radial-gradient(ellipse at 0 0, rgba(213,163,75,.09), t
   .day-card dl div { gap:4px; grid-template-columns:52px 1fr; }
   .day-card dl dd { font-size:.9rem; }
 }
+
+.day-card dd small { display:block; margin-top:4px; color:var(--muted); font-size:.82rem; font-weight:500; }
+
+.restricted-preview { height:100%; background:var(--green-dark); color:var(--cream); display:grid; place-content:center; gap:12px; text-align:center; }
+.restricted-preview b { font:700 2rem Georgia,serif; }
+.restricted-preview span { font-size:.85rem; }

@@ -1,6 +1,54 @@
 [
   {
     "category": "가게·기업",
+    "title": "BTM 빌딩",
+    "type": "건물 안내",
+    "description": "층별 입점 정보와 건물 위치를 보여주고 방문 문의로 연결해요.",
+    "href": "https://btm-web-blue.vercel.app/",
+    "image": "/images/showcase/btm-web.webp"
+  },
+  {
+    "category": "검색·추천",
+    "title": "IdeaRadar",
+    "type": "사업 아이템 탐색",
+    "description": "사업 아이템을 비교하고 단가와 작업 시간을 바꿔 내 조건에 맞는 아이디어를 찾아요.",
+    "href": "https://idearadar-ivory.vercel.app/",
+    "image": "/images/showcase/idearadar.webp"
+  },
+  {
+    "category": "교육·실습",
+    "title": "도란책방",
+    "type": "어린이 그림책",
+    "description": "읽기 단계별로 그림책을 고르고 좋아하는 책과 최근 읽은 책을 모아봐요.",
+    "href": "https://doran-books-gnmf.vercel.app/",
+    "image": "/images/showcase/doran-books-gnmf.webp"
+  },
+  {
+    "category": "교육·실습",
+    "title": "커사맨 AI 아카데미",
+    "type": "교육기관 홈페이지",
+    "description": "강의 시설과 강사, 교육과정을 소개하고 상담 신청으로 연결해요.",
+    "href": "https://cursaman-academy.vercel.app/",
+    "image": "/images/showcase/cursaman-academy.webp"
+  },
+  {
+    "category": "문화·창작",
+    "title": "페이지 사이",
+    "type": "온라인 소설 서재",
+    "description": "서재에서 소설을 고르고 마지막으로 읽던 곳부터 이어 읽어요.",
+    "href": "https://novel-library-alpha.vercel.app/",
+    "image": "/images/showcase/novel-library.webp"
+  },
+  {
+    "category": "문화·창작",
+    "title": "MIRAGE CINEMA",
+    "type": "영화 추천",
+    "description": "영화 100편과 시리즈를 둘러보고 나만의 목록에 담아요.",
+    "href": "https://mirage-cinema.vercel.app/",
+    "image": "/images/showcase/mirage-cinema.webp"
+  },
+  {
+    "category": "가게·기업",
     "title": "바다식탁",
     "type": "수산물 쇼핑몰",
     "description": "오늘의 상품에서 장바구니까지 이어지는 구매 흐름을 살펴보세요.",
@@ -312,5 +360,13 @@
     "description": "참여자 작품과 수업 내용을 보여주고 교습 신청으로 연결해요.",
     "href": "https://ai-together-mu.vercel.app/",
     "image": "/images/showcase/ai-together.webp"
+  },
+  {
+    "category": "문화·창작",
+    "title": "Galpi Books",
+    "type": "전자책 서재",
+    "description": "전자책 미리보기와 개인 서재를 구성한 예시예요. 접근 권한이 있는 계정으로만 볼 수 있어요.",
+    "href": "https://galpi-books-red.vercel.app/",
+    "image": ""
   }
 ]
