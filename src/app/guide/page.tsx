@@ -6,7 +6,7 @@ import { InfoShell } from "../info-shell";
 import SubpageHero from "../subpage-hero";
 import styles from "../info-page.module.css";
 
-export const metadata: Metadata = { title: "교육과정과 수강 안내 | AI Together", description: "홈페이지 제작, 도메인 연결, SEO·GEO와 구글·네이버 검색 등록, 관리자·업무 시스템 구축 과정의 준비물과 신청 방법을 안내합니다." };
+export const metadata: Metadata = { title: "교육과정과 수강 안내 | AI Together", description: "홈페이지 제작, 도메인 연결, SEO·GEO와 구글·네이버 검색 등록, API 연동과 관리자·업무 시스템 구축 과정의 준비물과 신청 방법을 안내합니다." };
 
 
 export default function GuidePage() {

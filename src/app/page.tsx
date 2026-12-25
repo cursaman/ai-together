@@ -120,7 +120,7 @@ export default async function Home() {
         <div className="market-hero-copy">
           <p>소상공인·개인사업자를 위한 AI 실습 교육</p>
           <h1 id="hero-title">AI로 홈페이지 제작부터<br />검색 등록까지</h1>
-          <span>초급에서는 내 가게 홈페이지에 도메인을 연결하고 구글과 네이버에 등록해요. 중급에서는 예약과 주문을 관리하는 업무 시스템을 만들어요.</span>
+          <span>초급에서는 내 가게 홈페이지에 도메인을 연결하고 구글과 네이버에 등록해요. 중급에서는 외부 API를 연결해 예약과 주문을 관리하는 사이트를 만들어요.</span>
           <strong className="hero-beginner"><a href="#lesson-guide">{lessonSchedule} · 시간표 보기 ↓</a></strong>
           <div className="hero-choice-card">
             <a href={daangnUrl} target="_blank" rel="noreferrer">당근에서 신청하기 ↗</a>
@@ -159,16 +159,17 @@ export default async function Home() {
           <article>
             <Image className="course-art" src="/images/studio/admin.webp" width={1200} height={800} sizes="(max-width: 760px) 90vw, 42vw" alt="주문 관리와 매출 현황을 보여주는 관리자 화면 일러스트" />
             <strong>중급 · 1:1 맞춤 교습</strong>
-            <h3>관리자 및 업무 시스템 구축</h3>
-            <p>운영 중인 사이트에 필요한 기능을 하나씩 더합니다. 평소 반복하는 업무를 알려주시면 함께 작업 순서를 정해요.</p>
+            <h3>API 연동과 관리자·업무 시스템</h3>
+            <p>다른 서비스의 데이터를 받아 보여주는 사이트를 만들거나 기존 홈페이지에 관리 기능을 더합니다. 내 업무에 필요한 기능부터 골라 실습해요.</p>
             <ul>
+              <li>지도·공공데이터 등 외부 API를 연결한 사이트 제작</li>
               <li>관리자 로그인, 접근 권한과 게시물 관리</li>
               <li>Supabase 데이터베이스 연결과 등록·수정·삭제</li>
               <li>예약, 고객, 주문, 재고 관리와 현황판 만들기</li>
               <li>Google Analytics로 방문 경로 분석, SEO·GEO 심화</li>
             </ul>
-            <p><b>실습 예시</b> 예약 요청을 확인하고 처리 상태를 바꾸는 관리 화면</p>
-            <div className="course-links"><Link href="/guide#advanced">중급 학습 순서 →</Link><a href={daangnUrl} target="_blank" rel="noreferrer">당근에서 중급반 신청 ↗</a></div>
+            <p><b>실습 예시</b> 예약 가능 시간을 조회하는 공방 사이트와 예약을 승인하는 관리자 화면</p>
+            <div className="course-links"><Link href="/guide#advanced">중급 학습 순서 →</Link><Link href="/resources#api-lab">API 실습 체험 →</Link><a href={daangnUrl} target="_blank" rel="noreferrer">당근에서 중급반 신청 ↗</a></div>
           </article>
         </div>
         <p className="path-note"><Link className="text-link" href="/setup">수업 준비하기 →</Link></p>

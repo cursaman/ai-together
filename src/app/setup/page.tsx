@@ -41,8 +41,10 @@ export default function SetupPage() {
           <Link href="/guide#basic">초급 학습 순서 →</Link>
         </article>
         <article>
-          <h3>중급 · 관리자 및 업무 시스템</h3>
-          <p>기존 사이트 주소와 수정 권한을 확인하세요. 예약이나 주문 등 추가할 기능을 하나 고르고, 실제 고객 정보는 가상의 예시로 바꿔 주세요.</p>
+          <h3>중급 · API 연동과 관리자·업무 시스템</h3>
+          <p>새로 만들 사이트의 예시나 수정할 사이트 주소를 준비하세요. 기존 사이트는 수정 권한을 확인하고, 고객 정보는 가상 자료로 바꿔 주세요.</p>
+          <p>API 실습은 연결할 서비스와 화면에 보여 줄 정보 한 가지를 정해 오세요. 사용하려는 API의 문서 주소가 있으면 준비하세요. 체험 예제에는 가입이나 키 발급이 필요 없습니다.</p>
+          <p><Link href="/resources#api-lab">예약 조회 API 체험 →</Link></p>
           <Link href="/guide#advanced">중급 학습 순서 →</Link>
         </article>
       </div>

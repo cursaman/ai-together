@@ -1,3 +1,4 @@
+import ApiLab from "./api-lab";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { InfoShell } from "../info-shell";
@@ -6,7 +7,7 @@ import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "홈페이지 실습 자료실 | AI Together",
-  description: "초급 홈페이지와 중급 관리자 화면 실습 예문, 배포 점검표와 학습 자료를 제공합니다.",
+  description: "초급 홈페이지와 중급 API 연동 체험과 관리자 화면 실습 예문, 배포 점검표와 학습 자료를 제공합니다.",
 };
 
 const groups = [
@@ -71,6 +72,7 @@ export default function ResourcesPage() {
           <blockquote>기존 홈페이지에 관리자용 예약 목록을 추가해 줘. 가상 예약 5건으로 날짜와 처리 상태를 보여 주고, 대기 중인 예약만 골라 승인할 수 있게 해 줘. 실제 데이터 연결과 배포는 보류해 줘.</blockquote>
         </article>
       </div>
+      <ApiLab />
       <details><summary>업종별 홈페이지 요청 예문</summary>
         <p>아래 예문에서 대괄호 안의 내용을 내 사업에 맞게 바꿔 보세요.</p>
         <blockquote>음식점 · [상호]의 대표 메뉴 세 가지를 사진과 가격으로 소개해 줘. [영업시간]과 마지막 주문 시간을 구분하고 하단에 전화와 길찾기 버튼을 넣어 줘.</blockquote>
