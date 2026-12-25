@@ -1,3 +1,4 @@
+import Instructor from "./instructor";
 import ShowcaseGallery from "./showcase-gallery";
 import { daangnUrl, lessonFormats, lessonSchedule, timetable, tuition, venue, mapUrl } from "@/lib/lesson-info";
 import Image from "next/image";
@@ -242,6 +243,8 @@ export default async function Home() {
       </div>
 
       <ShowcaseGallery />
+
+      <Instructor />
 
       {reviews.length > 0 ? <section className="home-reviews trust-reviews" aria-labelledby="home-reviews-title"><div className="market-heading"><div><p>REAL REVIEWS</p><h2 id="home-reviews-title">참여자가 직접 들려준 이야기</h2><span>공개에 동의한 실제 참여 후기만 소개합니다.</span></div><Link href="/reviews">전체 후기 보기 →</Link></div><div className="home-review-grid">{reviews.map((review)=><article key={review.id}>{review.result_image_url?<div className="home-review-image" role="img" aria-label={`${review.nickname}님의 결과물`} style={{backgroundImage:`url(${review.result_image_url})`}}/>:<span className="home-review-quote" aria-hidden="true">“</span>}<div><small>{review.ait_meetings?.title??"AI Together 모임"}</small><p>{review.content}</p><strong>{review.nickname}</strong></div></article>)}</div></section>:null}
 

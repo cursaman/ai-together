@@ -24,3 +24,11 @@ export const venue = {
   website: "https://btm-web-blue.vercel.app/",
 };
 export const mapUrl = "https://map.kakao.com/link/search/" + encodeURIComponent(venue.address);
+
+const phone = "010-2869-7095";
+export const instructor = {
+  name: "이종춘",
+  phone,
+  tel: "tel:" + phone.replaceAll("-", ""),
+  profile: "https://www.cursamanworks.kr/#about",
+};

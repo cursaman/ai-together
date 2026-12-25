@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { daangnUrl, lessonFormats, lessonSchedule, tuition, venue, mapUrl } from "@/lib/lesson-info";
+import { instructor, daangnUrl, lessonFormats, lessonSchedule, tuition, venue, mapUrl } from "@/lib/lesson-info";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { InfoShell } from "../info-shell";
@@ -10,7 +10,12 @@ export const metadata: Metadata = { title: "문의·장소 안내 | AI Together"
 
 
 export default function ContactPage() {
-  return <InfoShell><main className={styles.main} id="main-content"><SubpageHero eyebrow="CONTACT & LOCATION" title={<>궁금한 점은 편하게<br />물어보세요.</>} description="2027년 매주 수요일과 토요일에 초급·중급 실습 수업을 진행합니다. 홈페이지를 처음 만드는지, 기존 사이트에 어떤 기능을 추가하고 싶은지 당근 모임에 알려주세요." image="/images/btm-projector.webp" imageAlt="강의실 벽에 노트북 화면을 비추는 빔프로젝터" /><section className={styles.section} aria-labelledby="contact-title"><p className={styles.sectionKicker}>INFORMATION</p><h2 id="contact-title">문의와 장소 안내</h2><div className={styles.contactGrid}><article className={styles.card}><span aria-hidden="true">💬</span><h3>당근 모임 문의</h3><p>원하는 날짜와 수업 레벨, 시간을 알려주세요.</p><div className={styles.actions}><a className={styles.primary} href={daangnUrl} target="_blank" rel="noreferrer">당근에서 신청하기 ↗</a></div></article><article className={styles.card}><span aria-hidden="true">📍</span><h3>{venue.name}</h3>
+  return <InfoShell><main className={styles.main} id="main-content"><SubpageHero eyebrow="CONTACT & LOCATION" title={<>궁금한 점은 편하게<br />물어보세요.</>} description="2027년 매주 수요일과 토요일에 초급·중급 실습 수업을 진행합니다. 홈페이지를 처음 만드는지, 기존 사이트에 어떤 기능을 추가하고 싶은지 당근 모임에 알려주세요." image="/images/btm-projector.webp" imageAlt="강의실 벽에 노트북 화면을 비추는 빔프로젝터" /><section className={styles.section} aria-labelledby="contact-title"><p className={styles.sectionKicker}>INFORMATION</p><h2 id="contact-title">문의와 장소 안내</h2><div className={styles.contactGrid}><article className={styles.card}><span aria-hidden="true">💬</span><h3>수강 신청과 교육 문의</h3>
+          <p>당근 모임에 원하는 날짜와 과정, 시간을 알려주세요. 수업 내용은 {instructor.name} 강사에게 전화로 문의하실 수 있습니다.</p>
+          <div className={styles.actions}>
+            <a className={styles.secondary} href={instructor.tel}>{instructor.phone}</a>
+            <Link className={styles.secondary} href="/#instructor">강사 소개 →</Link>
+          </div><div className={styles.actions}><a className={styles.primary} href={daangnUrl} target="_blank" rel="noreferrer">당근에서 신청하기 ↗</a></div></article><article className={styles.card}><span aria-hidden="true">📍</span><h3>{venue.name}</h3>
           <address>{venue.address}<br />{venue.landmark}</address>
           <ul>
             <li>{venue.transit}</li>

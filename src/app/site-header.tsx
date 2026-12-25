@@ -4,14 +4,21 @@ import { useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+const labels = {
+  courses: "교육과정",
+  "participant-works": "참여자 작품",
+  examples: "제작 예시",
+  instructor: "강사 소개",
+};
+
 function SectionLink({ section, className, onClick }: {
-  section: "participant-works" | "examples" | "courses";
+  section: keyof typeof labels;
   className?: string;
   onClick?: () => void;
 }) {
   // Native fragment navigation also works when reselecting the current section.
   return <a href={`/#${section}`} className={className} onClick={onClick}>
-    {section === "courses" ? "교육과정" : section === "examples" ? "제작 예시" : "참여자 작품"}
+    {labels[section]}
   </a>;
 }
 
@@ -41,6 +48,7 @@ export default function SiteHeader() {
           <SectionLink section="courses" />
           <SectionLink section="participant-works" />
           <SectionLink section="examples" />
+          <SectionLink section="instructor" />
           {navigation.map((item) => <Link href={item.href} aria-current={isCurrentPath(pathname,item.href)?"page":undefined} key={item.href}>{item.label}</Link>)}
         </nav>
         <Link className="nav-cta" href="/#lesson-guide">시간표·수강료</Link>
@@ -51,6 +59,7 @@ export default function SiteHeader() {
             <SectionLink section="courses" onClick={closeMenu} />
             <SectionLink section="participant-works" onClick={closeMenu} />
             <SectionLink section="examples" onClick={closeMenu} />
+            <SectionLink section="instructor" onClick={closeMenu} />
             {navigation.map((item) => <Link onNavigate={closeMenu} href={item.href} aria-current={isCurrentPath(pathname,item.href)?"page":undefined} key={item.href}>{item.label}</Link>)}
             <Link onNavigate={closeMenu} className="mobile-menu-cta" href="/#lesson-guide">시간표·수강료 →</Link>
           </nav>
