@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "교육과정과 수강 안내 | AI T
 
 
 export default function GuidePage() {
-  return <InfoShell><main className={styles.main} id="main-content"><SubpageHero eyebrow="FIRST VISIT" title={<>어떤 순서로<br />배우나요?</>} description={lessonFormats} image="/images/workshop-refresh/guide.jpg" imageAlt="노트북을 보며 첫 홈페이지 수정을 함께 실습하는 강사와 참여자" />
+  return <InfoShell><main className={styles.main} id="main-content"><SubpageHero eyebrow="FIRST VISIT" title={<>어떤 순서로<br />배우나요?</>} description={lessonFormats} image="/images/studio/guide.webp" imageAlt="단계별 홈페이지 실습을 표현한 계단과 체크리스트 일러스트" />
       <div className={styles.actions}>
         <a className={styles.secondary} href="#basic">초급 과정 ↓</a>
         <a className={styles.secondary} href="#advanced">중급 과정 ↓</a>

@@ -1,8 +1,11 @@
 "use client";
 
 import { useRef } from "react";
+import StudioIcon from "./studio-icon";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+
+const sectionIcons = { courses: "book", "participant-works": "gallery", examples: "web", instructor: "cap" } as const;
 
 const labels = {
   courses: "교육과정",
@@ -18,16 +21,16 @@ function SectionLink({ section, className, onClick }: {
 }) {
   // Native fragment navigation also works when reselecting the current section.
   return <a href={`/#${section}`} className={className} onClick={onClick}>
-    {labels[section]}
+    {onClick && <StudioIcon name={sectionIcons[section]} />}{labels[section]}
   </a>;
 }
 
 const navigation = [
-  { href: "/guide", label: "수강 안내" },
-  { href: "/reviews", label: "후기" },
-  { href: "/contact", label: "장소·문의" },
-  { href: "/setup", label: "수업 준비" },
-];
+  { href: "/guide", icon: "book", label: "수강 안내" },
+  { href: "/reviews", icon: "star", label: "후기" },
+  { href: "/contact", icon: "pin", label: "장소·문의" },
+  { href: "/setup", icon: "laptop", label: "수업 준비" },
+] as const;
 
 function isCurrentPath(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -60,8 +63,8 @@ export default function SiteHeader() {
             <SectionLink section="participant-works" onClick={closeMenu} />
             <SectionLink section="examples" onClick={closeMenu} />
             <SectionLink section="instructor" onClick={closeMenu} />
-            {navigation.map((item) => <Link onNavigate={closeMenu} href={item.href} aria-current={isCurrentPath(pathname,item.href)?"page":undefined} key={item.href}>{item.label}</Link>)}
-            <Link onNavigate={closeMenu} className="mobile-menu-cta" href="/#lesson-guide">시간표·수강료 →</Link>
+            {navigation.map((item) => <Link onNavigate={closeMenu} href={item.href} aria-current={isCurrentPath(pathname,item.href)?"page":undefined} key={item.href}><StudioIcon name={item.icon} />{item.label}</Link>)}
+            <Link onNavigate={closeMenu} className="mobile-menu-cta" href="/#lesson-guide"><StudioIcon name="calendar" />시간표·수강료 →</Link>
           </nav>
         </details>
       </div>

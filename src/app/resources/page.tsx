@@ -50,7 +50,7 @@ const groups = [
 
 export default function ResourcesPage() {
   return <InfoShell><main className={styles.main} id="main-content">
-    <SubpageHero eyebrow="LEARNING & CREATION RESOURCES" title={<>홈페이지<br />실습 자료실</>} description="예문 속 업종과 기능을 내 프로젝트에 맞게 바꿔 보세요. 한 번에 한 가지씩 요청하고 결과를 확인해 주세요." image="/images/workshop-refresh/resources.jpg" imageAlt="노트북과 스케치북, 색상 견본이 놓인 홈페이지 제작 작업대" />
+    <SubpageHero eyebrow="LEARNING & CREATION RESOURCES" title={<>홈페이지<br />실습 자료실</>} description="예문 속 업종과 기능을 내 프로젝트에 맞게 바꿔 보세요. 한 번에 한 가지씩 요청하고 결과를 확인해 주세요." image="/images/studio/tools.webp" imageAlt="색상 견본과 홈페이지 시안이 담긴 도구함 일러스트" />
     <section className={styles.practice} aria-labelledby="practice-title">
       <h2 id="practice-title">첫 요청부터 공개까지</h2>
       <Link href="/setup">계정과 프로그램 준비하기 →</Link>

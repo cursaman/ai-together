@@ -1,3 +1,4 @@
+import StudioIcon from "./studio-icon";
 import Instructor from "./instructor";
 import ShowcaseGallery from "./showcase-gallery";
 import { daangnUrl, lessonFormats, lessonSchedule, timetable, tuition, venue, mapUrl } from "@/lib/lesson-info";
@@ -9,10 +10,10 @@ import SiteHeader from "./site-header";
 import { getPublishedReviews } from "@/lib/reviews";
 
 const steps = [
-  { number: "01", title: "배울 내용 고르기", text: "처음 만들면 초급, 기존 사이트에 기능을 더하려면 중급을 선택하세요." },
-  { number: "02", title: "당근에서 신청", text: "원하는 날짜와 시간을 당근 모임에서 확인하고 신청해요." },
-  { number: "03", title: "직접 실습하기", text: "노트북으로 내 사이트를 만들고 수정한 결과를 함께 확인해요." },
-];
+  { icon: "book", number: "01", title: "배울 내용 고르기", text: "처음 만들면 초급, 기존 사이트에 기능을 더하려면 중급을 선택하세요." },
+  { icon: "chat", number: "02", title: "당근에서 신청", text: "원하는 날짜와 시간을 당근 모임에서 확인하고 신청해요." },
+  { icon: "laptop", number: "03", title: "직접 실습하기", text: "노트북으로 내 사이트를 만들고 수정한 결과를 함께 확인해요." },
+ ] as const;
 
 const firstCohortProjects = [
   { title: "가위닥터 사사끼", category: "가위 연마·수리", description: "미용·애견 가위 연마와 수리 서비스, 택배 접수 방법을 소개하는 홈페이지입니다.", href: "https://groompick-kappa.vercel.app/" },
@@ -129,7 +130,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="proof-strip" aria-label="모임 핵심 정보"><span><b>초급 그룹 · 중급 1:1</b>실습 중심 교육</span><span><b>1회 {tuition}</b>수업당 2시간</span><span><b>개인 노트북 필수</b>충전기 지참</span><span><b><a href="#location">{venue.name} ↓</a></b>사직역 도보 약 10분</span></section>
+      <section className="proof-strip" aria-label="모임 핵심 정보"><span><StudioIcon name="group" /><b>초급 그룹 · 중급 1:1</b>실습 중심 교육</span><span><StudioIcon name="wallet" /><b>1회 {tuition}</b>수업당 2시간</span><span><StudioIcon name="laptop" /><b>개인 노트북 필수</b>충전기 지참</span><span><StudioIcon name="pin" /><b><a href="#location">{venue.name} ↓</a></b>사직역 도보 약 10분</span></section>
 
       <section className="paths" id="courses" aria-labelledby="courses-title">
         <div className="market-heading"><div><p>교육과정</p><h2 id="courses-title">어디서 시작할까요?</h2></div>
@@ -137,6 +138,7 @@ export default async function Home() {
         </div>
         <div className="path-grid">
           <article>
+            <Image className="course-art" src="/images/studio/basic.webp" width={1200} height={800} sizes="(max-width: 760px) 90vw, 42vw" alt="꽃집 홈페이지의 PC와 모바일 화면 일러스트" />
             <strong>초급 · 4명 내외 그룹 교육</strong>
             <h3>홈페이지 기초 제작</h3>
             <p>홈페이지가 처음이라면 가게 소개와 사진부터 준비하세요. AI에 원하는 화면을 설명하고 직접 수정하면서 배웁니다.</p>
@@ -149,6 +151,7 @@ export default async function Home() {
             <div className="course-links"><Link href="/guide#basic">초급 학습 순서 →</Link><a href={daangnUrl} target="_blank" rel="noreferrer">당근에서 초급반 신청 ↗</a></div>
           </article>
           <article>
+            <Image className="course-art" src="/images/studio/admin.webp" width={1200} height={800} sizes="(max-width: 760px) 90vw, 42vw" alt="주문 관리와 매출 현황을 보여주는 관리자 화면 일러스트" />
             <strong>중급 · 1:1 맞춤 교습</strong>
             <h3>관리자 및 업무 시스템 구축</h3>
             <p>운영 중인 사이트에 필요한 기능을 하나씩 더합니다. 평소 반복하는 업무를 알려주시면 함께 작업 순서를 정해요.</p>
@@ -178,7 +181,7 @@ export default async function Home() {
           <div className="compare-grid">
             {timetable.map(({ day, classes }) => (
               <article key={day} className="day-card">
-                <div className="compare-card-heading"><span>매주</span><h3>{day}</h3></div>
+                <div className="compare-card-heading"><span><StudioIcon name="calendar" /> 매주</span><h3>{day}</h3></div>
                 <dl>
                   {classes.map(({ level, time }) => (
                     <div key={time}>
@@ -199,7 +202,7 @@ export default async function Home() {
         </section>
       </div>
 
-      <section className="how-section" aria-labelledby="how-title"><div className="market-heading centered light"><div><p>참여 방법</p><h2 id="how-title">처음이어도 3단계면 충분해요</h2></div></div><ol>{steps.map((step) => <li key={step.number}><span>{step.number}</span><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol><Link className="button button-light" href="/guide">처음 오신 분 안내 →</Link></section>
+      <section className="how-section" aria-labelledby="how-title"><div className="market-heading centered light"><div><p>참여 방법</p><h2 id="how-title">처음이어도 3단계면 충분해요</h2></div></div><ol>{steps.map((step) => <li key={step.number}><StudioIcon name={step.icon} /><span>{step.number}</span><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol><Link className="button button-light" href="/guide">처음 오신 분 안내 →</Link></section>
 
       <div id="participant-works">
         {cohorts.map((cohort) => (
@@ -250,7 +253,7 @@ export default async function Home() {
 
       <section id="location" className="visit-section" aria-labelledby="visit-title">
         <div>
-          <p>교육 장소 및 교통 안내</p>
+          <p><StudioIcon name="pin" /> 교육 장소 및 교통 안내</p>
           <h2 id="visit-title">{venue.name}</h2>
           <ul>
             <li><strong>주소</strong><span>{venue.address}</span></li>

@@ -57,8 +57,7 @@ export default async function MeetingsPage({ searchParams }: MeetingsPageProps) 
           eyebrow="FIND YOUR TOGETHER"
           title={<>지난 모임을<br />둘러보세요.</>}
           description="블로그 글·가게 사진·홈페이지를 직접 만드는 모임입니다. 지난 모임의 내용과 당시 참가비를 확인할 수 있습니다."
-          image="/images/workshop-refresh/meetings.jpg"
-          imageAlt="한 테이블에서 각자의 노트북으로 홍보 프로젝트를 실습하는 참여자"
+          image="/images/studio/shop.webp" imageAlt="노트북 속 작은 빵집 일러스트"
           standalone
         />
 

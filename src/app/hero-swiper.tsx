@@ -4,9 +4,9 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 const slides = [
-  { src: "/images/workshop-refresh/site.jpg", alt: "꽃집 홈페이지를 노트북과 휴대전화에서 비교하는 모습", position: "center" },
-  { src: "/images/showcase/btm-web.webp", alt: "BTM 빌딩의 건물 소개 홈페이지 제작 예시", position: "center" },
-  { src: "/images/btm-classroom.webp", alt: "BTM 빌딩 8층 실습 공간", position: "center" },
+  { src: "/images/studio/shop.webp", alt: "노트북 화면에 문을 연 작은 빵집 일러스트" },
+  { src: "/images/studio/basic.webp", alt: "꽃집 홈페이지의 PC와 모바일 화면 예시" },
+  { src: "/images/studio/admin.webp", alt: "주문과 재고 현황을 보여주는 관리자 화면 일러스트" },
 ];
 
 export default function HeroSwiper() {
@@ -33,7 +33,7 @@ export default function HeroSwiper() {
       }}>
       {slides.map((slide, index) => (
         <Image className={`hero-slide${index === current ? " is-active" : ""}`} src={slide.src}
-          alt={index === current ? slide.alt : ""} style={{ objectPosition: slide.position }} fill priority={index === 0} sizes="100vw" key={slide.src} />
+          alt={index === current ? slide.alt : ""} fill priority={index === 0} sizes="(max-width: 900px) 92vw, 48vw" key={slide.src} />
       ))}
       <div className="hero-controls">
         <button className="hero-arrow" type="button" onClick={() => move(-1)} aria-label="이전 이미지">‹</button>
