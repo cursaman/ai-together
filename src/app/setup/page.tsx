@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { InfoShell } from "../info-shell";
+import Preparation from "./preparation";
 import Checklist from "./checklist";
 import styles from "./setup.module.css";
 
@@ -8,17 +9,6 @@ export const metadata = {
   description: "홈페이지 실습에 필요한 준비물과 과정별 자료, 계정과 프로그램 설정 방법을 확인하세요.",
 };
 
-const tools = [
-  ["Google 계정", "수업에 사용할 이메일을 정하고 받은편지함이 열리는지 확인하세요. 가입 인증 메일을 이 주소에서 확인합니다.", "계정 확인", "https://accounts.google.com/"],
-  ["Chrome", "노트북 운영체제에 맞춰 설치하세요. 개인 계정과 구분하고 싶다면 수업용 프로필을 만들어 사용하세요.", "설치하기", "https://www.google.com/chrome/"],
-  ["ChatGPT", "로그인한 뒤 만들고 싶은 사이트와 방문자를 설명하고 첫 화면에 필요한 내용을 정리해 보세요.", "열기", "https://chatgpt.com/"],
-  ["Codex", "홈페이지 코드를 만들고 수정할 때 사용합니다. 공식 안내에서 내 기기에 맞는 실행 방법을 확인하세요. 실습할 폴더는 수업에서 함께 엽니다.", "시작 안내", "https://developers.openai.com/codex/quickstart/"],
-  ["Git", "수정 이력을 기록하는 프로그램입니다. 운영체제에 맞는 버전을 설치하고 터미널에서 git --version을 입력해 버전이 표시되는지 확인하세요.", "설치하기", "https://git-scm.com/downloads/"],
-  ["GitHub", "홈페이지 소스를 보관합니다. 계정을 만들고 이메일 인증을 완료하세요. 기존 계정이 있으면 로그인만 확인하세요.", "가입하기", "https://github.com/signup"],
-  ["Vercel", "홈페이지를 인터넷에 공개할 때 사용합니다. GitHub 계정으로 가입할 수 있습니다. 실습용 저장소 연결과 배포는 수업에서 진행합니다.", "가입하기", "https://vercel.com/signup"],
-  ["Supabase", "중급에서 로그인이나 데이터 저장이 필요할 때 사용합니다. 프로젝트 생성과 권한 설정은 작업 범위를 정한 뒤 함께 진행하세요.", "열기", "https://supabase.com/dashboard"],
-];
-
 export default function SetupPage() {
   return <InfoShell><main id="main-content" className={styles.main}>
     <div className={styles.intro}>
@@ -26,10 +16,17 @@ export default function SetupPage() {
         <p className={styles.kicker}>첫 수업 안내</p>
         <h1>수업 준비하기</h1>
         <p>개인 노트북과 충전기를 꼭 챙겨 주세요. 설치나 계정 연결이 어렵다면 수업에서 함께 진행할 수 있습니다.</p>
-        <a href="#tools">프로그램 설치와 계정 준비 ↓</a>
+        <p>먼저 이메일과 로그인 상태를 확인하고, 문서 폴더 안에 빈 폴더 <b>ai-together</b>를 만들어 주세요. 가게 사진은 따로 모아 두세요.</p>
+        <nav className={styles.shortcuts} aria-label="준비 순서">
+          <a href="#tools">프로그램 다운로드 ↓</a>
+          <a href="#accounts">계정 준비 ↓</a>
+          <a href="#materials">과정별 자료 ↓</a>
+          <a href="#help">설치가 안 될 때 ↓</a>
+        </nav>
       </div>
       <Checklist />
     </div>
+    <Preparation />
     <section id="materials" aria-labelledby="materials-title">
       <h2 id="materials-title">과정에 맞춰 준비해 주세요</h2>
       <div className={styles.cards}>
@@ -49,16 +46,21 @@ export default function SetupPage() {
         </article>
       </div>
     </section>
-    <section id="tools" aria-labelledby="tools-title">
-      <h2 id="tools-title">프로그램 설치와 계정 준비</h2>
-      <p>항목을 눌러 준비 방법을 확인하세요. 비밀번호와 인증 코드는 본인이 직접 입력하세요. 유료 서비스가 필요하면 결제 전에 함께 확인합니다.</p>
-      {tools.map(([name, description, action, url], i) => (
-        <details key={name}>
-          <summary>{name} <small>{name === "Supabase" ? "중급 선택" : i < 2 ? "수업 전 확인" : "공통 실습"}</small></summary>
-          <p>{description}</p>
-          <a href={url} target="_blank" rel="noreferrer">{name} {action} ↗</a>
-        </details>
-      ))}
+    <section id="help" aria-labelledby="help-title">
+      <h2 id="help-title">설치가 안 될 때</h2>
+      <details>
+        <summary>명령을 찾을 수 없다고 나와요.</summary>
+        <p>설치가 끝났는지 확인한 후 명령 창을 닫고 새로 열어 다시 입력하세요. Windows에서 npm 실행이 차단되면 명령 프롬프트에서 npm.cmd -v를 입력해 보세요.</p>
+      </details>
+      <details>
+        <summary>회사 노트북이라 설치 권한이 없어요.</summary>
+        <p>설치 가능한 프로그램을 회사 담당자에게 먼저 확인하세요. 승인이 어렵다면 수업 전에 사용 가능한 브라우저와 노트북 환경을 알려 주세요.</p>
+      </details>
+      <details>
+        <summary>결제 화면이 나오거나 설치 중 오류가 생겼어요.</summary>
+        <p>결제는 미루고 문제가 생긴 프로그램 이름과 오류 문구를 기록하세요. 화면을 공유할 때는 이메일, 비밀번호, 인증 코드와 API 키를 가려 주세요.</p>
+      </details>
+      <Link href="/contact">수업 준비 문의하기 →</Link>
     </section>
     <nav aria-label="수업 관련 안내">
       <Link href="/resources">실습 자료실 →</Link>
