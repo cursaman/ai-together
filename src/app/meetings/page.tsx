@@ -11,7 +11,7 @@ import { getMeetings } from "@/lib/meetings";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "모임 둘러보기 | AI Together",
+  title: "지난 모임 | AI Together",
   description: "소상공인·개인사업자를 위한 블로그 글, 홍보 이미지와 홈페이지 제작 실습을 찾아보세요.",
 };
 
@@ -55,7 +55,7 @@ export default async function MeetingsPage({ searchParams }: MeetingsPageProps) 
       <main id="main-content">
         <SubpageHero
           eyebrow="FIND YOUR TOGETHER"
-          title={<>내 가게에 필요한<br />홍보 작업을 골라요.</>}
+          title={<>지난 모임을<br />둘러보세요.</>}
           description="블로그 글·가게 사진·홈페이지를 직접 만드는 모임입니다. 지난 모임의 내용과 당시 참가비를 확인할 수 있습니다."
           image="/images/workshop-refresh/meetings.jpg"
           imageAlt="한 테이블에서 각자의 노트북으로 홍보 프로젝트를 실습하는 참여자"
@@ -63,7 +63,7 @@ export default async function MeetingsPage({ searchParams }: MeetingsPageProps) 
         />
 
         <section className={styles.listSection} aria-labelledby="meeting-list-title">
-          <p>아래 장소는 각 모임 당시의 장소입니다. <Link href="/#location">현재 교육 장소 · {venue.name} →</Link>  <Link href="/#lesson-guide">2027년 시간표·수강료 보기 →</Link></p>
+          <p>장소와 참가비는 당시 기준입니다. 신규 신청은 당근 모임에서 받습니다. <Link href="/#location">현재 교육 장소 · {venue.name} →</Link>  <Link href="/#lesson-guide">2027년 시간표·수강료 보기 →</Link></p>
           <div className={styles.courseFilters} aria-label="과정 유형 필터">
             {courseTypes.map((item) => <Link className={selectedCourse === item ? styles.selectedCourse : ""} href={filterHref(item, selectedCategory)} key={item} aria-current={selectedCourse === item ? "page" : undefined}><span>{item === "주제 실습" ? "2시간" : item === "프로젝트 모임" ? "회차별 신청" : "모두 보기"}</span><strong>{item}</strong></Link>)}
           </div>
@@ -95,7 +95,7 @@ export default async function MeetingsPage({ searchParams }: MeetingsPageProps) 
                   <Link className={styles.cardLink} href={`/meetings/${meeting.id}`} aria-label={`${meeting.title} 상세보기`}>
                     <div className={`${styles.cardArt} ${styles[meeting.color]}`}>
                       <Image className={styles.cardImage} src={meeting.imageUrl} alt="" fill sizes="(max-width: 620px) 100vw, (max-width: 900px) 50vw, 33vw" />
-                      <span className={`${styles.status} ${meeting.status === "마감 임박" ? styles.statusUrgent : ""} ${meeting.status === "모집 마감" ? styles.statusClosed : ""}`}>{meeting.status}</span>
+                      <span className={styles.status}>모임 기록</span>
                       <span className={styles.category}>{meeting.category}</span>
                       <span className={styles.courseType}>{courseType}</span>
                     </div>

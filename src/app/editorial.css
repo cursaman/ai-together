@@ -300,3 +300,44 @@ h1, h2, h3, h4 { font-family: var(--font-body), "Apple SD Gothic Neo", sans-seri
   .home-editorial .conversion-story, .home-editorial .compare-grid, .home-editorial .how-section ol { grid-template-columns: 1fr; }
   .home-editorial .story-images { width: min(100%, 252px); }
 }
+
+/* 홈페이지 제작과 업무 시스템 실습 */
+:root { --green-dark:#172b42; --ink:#14293e; --green:#a83c0b; --line:#e6e2da; }
+.home-editorial .conversion-hero { background:#fff3e1; padding-block:clamp(40px,5vw,78px); }
+.home-editorial .conversion-hero .market-hero-copy h1 { font-size:clamp(2rem,4.4vw,4.15rem); line-height:1.16; letter-spacing:-.068em; }
+.home-editorial .conversion-hero .market-hero-copy > span { color:#485461; word-break:keep-all; }
+.home-editorial .hero-choice-card { display:flex; gap:10px; flex-wrap:wrap; }
+.home-editorial .hero-choice-card a:first-child, .mobile-apply-bar a { background:#bf430b; color:white; }
+.home-editorial .hero-choice-card a:last-child { background:transparent; border:1px solid var(--ink); color:var(--ink); }
+.home-editorial .hero-choice-card a:hover { background:var(--ink); color:white; }
+.hero-media { box-shadow:0 18px 45px #43291320; }
+.home-editorial .proof-strip { color:#e2e9f2; }
+.paths { width:min(var(--page-width),calc(100% - var(--page-gutter) * 2)); margin:auto; padding-block:clamp(54px,6vw,88px); scroll-margin-top:68px; word-break:keep-all; }
+.path-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.path-grid article { --tone:#116349; --tint:#e7f5ec; padding:clamp(22px,3vw,42px); border:1px solid var(--line); border-top:5px solid var(--tone); border-radius:18px; display:flex; flex-direction:column; background:white; }
+.path-grid article+article { --tone:#2459a2; --tint:#eaf2ff; }
+.path-grid strong,.home-editorial .mid-level { background:var(--tint,#eaf2ff); color:var(--tone,#2459a2); }
+.path-grid strong { align-self:start; padding:8px 13px; border-radius:99px; font-size:.89rem; }
+.path-grid h3 { margin:22px 0 12px; font-size:clamp(1.4rem,2.25vw,2.1rem); line-height:1.3; letter-spacing:-.05em; }
+.path-grid p,.path-note { margin:0; color:#465363; line-height:1.75; }
+.path-grid ul { flex:1; padding:20px 0; margin:20px 0; border-block:1px solid var(--line); list-style:none; }
+.path-grid li { padding:5px 0 5px 24px; position:relative; line-height:1.6; }
+.path-grid li::before { content:"✓"; color:var(--tone); position:absolute; left:0; font-weight:900; }
+.path-grid b { color:var(--tone); margin-right:5px; }
+.path-grid a { background:var(--tone); color:white; padding:15px; text-align:center; border-radius:10px; margin-top:24px; font-weight:800; }
+.path-grid a:hover { background:var(--ink); }
+.path-note { font-size:.92rem; margin-top:20px; }
+.home-editorial .course-panel { background:#f2f5f9; }
+.home-editorial .how-section,.home-editorial .final-cta { background:#ffe5bd; }
+.example-tools { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:18px; }
+.example-tools div { display:flex; border-radius:10px; background:#eef1f6; padding:4px; }
+.example-tools button { font:inherit; font-weight:750; border:none; cursor:pointer; padding:10px 18px; color:var(--ink); background:transparent; border-radius:8px; }
+.example-tools button[aria-pressed=true] { color:white; background:var(--ink); }
+.example-tools input { padding:12px 15px; min-width:0; width:min(100%,350px); border-radius:10px; border:1px solid #b4bfca; background:white; color:var(--ink); font:inherit; }
+@media(max-width:760px) {
+  .path-grid { grid-template-columns:1fr; }
+  .home-editorial .conversion-hero .market-hero-copy h1 { font-size:clamp(1.95rem,9.2vw,3.4rem); }
+  .home-editorial .hero-choice-card a { padding-inline:13px; font-size:.88rem; min-height:48px; }
+  .example-tools input { width:100%; }
+  .example-tools button { padding-inline:14px; }
+}

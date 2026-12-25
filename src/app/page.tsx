@@ -8,9 +8,9 @@ import SiteHeader from "./site-header";
 import { getPublishedReviews } from "@/lib/reviews";
 
 const steps = [
-  { number: "01", title: "배울 내용 고르기", text: "블로그·사진·홈페이지 중 필요한 작업을 골라요." },
+  { number: "01", title: "배울 내용 고르기", text: "처음 만들면 초급, 기존 사이트에 기능을 더하려면 중급을 선택하세요." },
   { number: "02", title: "당근에서 신청", text: "원하는 날짜와 시간을 당근 모임에서 확인하고 신청해요." },
-  { number: "03", title: "직접 완성", text: "가게 소개와 사진을 가져와 블로그 글과 홈페이지를 만들어요." },
+  { number: "03", title: "직접 실습하기", text: "노트북으로 내 사이트를 만들고 수정한 결과를 함께 확인해요." },
 ];
 
 const firstCohortProjects = [
@@ -115,11 +115,12 @@ export default async function Home() {
       <section className="market-hero conversion-hero" aria-labelledby="hero-title">
         <div className="market-hero-copy">
           <p>소상공인·개인사업자를 위한 AI 실습 교육</p>
-          <h1 id="hero-title">내 가게를 알리는<br />블로그와 홈페이지</h1>
-          <span>가게 소개 글과 상품 사진부터 홈페이지 제작·공개까지, 내 사업에 필요한 홍보 자료를 함께 만듭니다.</span>
+          <h1 id="hero-title">AI로 홈페이지부터<br />업무 시스템까지</h1>
+          <span>처음이라면 내 가게 홈페이지를 만들어 공개해 보세요. 이미 홈페이지가 있다면 예약을 받고 주문을 관리하는 기능을 함께 만들어요.</span>
           <strong className="hero-beginner"><a href="#lesson-guide">{lessonSchedule} · 시간표 보기 ↓</a></strong>
           <div className="hero-choice-card">
-            <a href={daangnUrl} target="_blank" rel="noreferrer">당근에서 예약 가능 시간 확인하기 ↗</a>
+            <a href={daangnUrl} target="_blank" rel="noreferrer">당근에서 신청하기 ↗</a>
+            <a href="#courses">교육과정 비교 ↓</a>
           </div>
         </div>
         <div className="hero-media">
@@ -129,19 +130,38 @@ export default async function Home() {
 
       <section className="proof-strip" aria-label="모임 핵심 정보"><span><b>초급 그룹 · 중급 1:1</b>실습 중심 교육</span><span><b>1회 {tuition}</b>수업당 2시간</span><span><b>개인 노트북 필수</b>충전기 지참</span><span><b><a href="#location">{venue.name} ↓</a></b>사직역 도보 약 10분</span></section>
 
-      <section className="story-section conversion-story" aria-labelledby="story-title"><div><p>교육 소개</p><h2 id="story-title">배운 내용을 바로,<br />내 가게 홍보에.</h2><p>가게 소개와 상품·서비스 사진을 가져오세요. 고객이 궁금해하는 내용을 블로그 글로 쓰고, 서비스·위치·문의 방법이 담긴 홈페이지를 직접 만듭니다. 완성 후에도 내용을 수정하고 운영하는 방법을 함께 익힙니다.</p><Link className="button button-primary" href="/reviews">모임 참여 후기 보기 →</Link></div><div className="story-images">
-        <picture>
-          <source media="(prefers-reduced-motion: no-preference)" srcSet="/images/sunlight-loop-web.gif" type="image/gif" />
-          <Image
-            src="/images/sunlight-loop-still.jpg"
-            alt="따뜻한 햇살 속에서 올려다보는 안경 쓴 캐릭터 일러스트"
-            fill
-            sizes="(max-width: 800px) 100vw, 50vw"
-            style={{ objectPosition: "center 32%" }}
-          />
-        </picture>
-      </div></section>
-      {reviews.length > 0 ? <section className="home-reviews trust-reviews" aria-labelledby="home-reviews-title"><div className="market-heading"><div><p>REAL REVIEWS</p><h2 id="home-reviews-title">참여자가 직접 들려준 이야기</h2><span>공개에 동의한 실제 참여 후기만 소개합니다.</span></div><Link href="/reviews">전체 후기 보기 →</Link></div><div className="home-review-grid">{reviews.map((review)=><article key={review.id}>{review.result_image_url?<div className="home-review-image" role="img" aria-label={`${review.nickname}님의 결과물`} style={{backgroundImage:`url(${review.result_image_url})`}}/>:<span className="home-review-quote" aria-hidden="true">“</span>}<div><small>{review.ait_meetings?.title??"AI Together 모임"}</small><p>{review.content}</p><strong>{review.nickname}</strong></div></article>)}</div></section>:null}
+      <section className="paths" id="courses" aria-labelledby="courses-title">
+        <div className="market-heading"><div><p>교육과정</p><h2 id="courses-title">어디서 시작할까요?</h2></div>
+          <a href="#examples">과정별 제작 예시 보기 ↓</a>
+        </div>
+        <div className="path-grid">
+          <article>
+            <strong>초급 · 4명 내외 그룹 교육</strong>
+            <h3>홈페이지 기초 제작</h3>
+            <p>홈페이지가 처음이라면 가게 소개와 사진부터 준비하세요. AI에 원하는 화면을 설명하고 직접 수정하면서 배웁니다.</p>
+            <ul>
+              <li>메뉴와 페이지 구성, AI에게 요청할 문장 작성</li>
+              <li>사진·문구·색상 수정과 모바일 화면 점검</li>
+              <li>GitHub에 소스 저장, Vercel로 공개하고 다시 수정하기</li>
+            </ul>
+            <p><b>실습 예시</b> 가게 소개, 메뉴판, 오시는 길이 담긴 홈페이지</p>
+            <a href={daangnUrl} target="_blank" rel="noreferrer">당근에서 초급반 신청 ↗</a>
+          </article>
+          <article>
+            <strong>중급 · 1:1 맞춤 교습</strong>
+            <h3>관리자 및 업무 시스템 구축</h3>
+            <p>운영 중인 사이트에 필요한 기능을 하나씩 더합니다. 평소 반복하는 업무를 알려주시면 함께 작업 순서를 정해요.</p>
+            <ul>
+              <li>관리자 로그인, 접근 권한과 게시물 관리</li>
+              <li>Supabase 데이터베이스 연결과 등록·수정·삭제</li>
+              <li>예약, 고객, 주문, 재고 관리와 현황판 만들기</li>
+            </ul>
+            <p><b>실습 예시</b> 예약 요청을 확인하고 처리 상태를 바꾸는 관리 화면</p>
+            <a href={daangnUrl} target="_blank" rel="noreferrer">당근에서 중급반 신청 ↗</a>
+          </article>
+        </div>
+        <p className="path-note">직접 만들며 배우는 수업입니다. 작업 범위와 숙련도에 따라 여러 회차가 필요할 수 있습니다. AI 도구, 도메인, 서버 등 유료 서비스는 사용 전에 비용을 확인합니다.</p>
+      </section>
 
       <div className="course-panel">
         <section className="course-compare" id="lesson-guide" aria-labelledby="compare-title">
@@ -149,7 +169,7 @@ export default async function Home() {
             <div>
               <p>2027년 · 실습 중심 교육</p>
               <h2 id="compare-title">교육 일정 및 수강료</h2>
-              <span>매주 수요일과 토요일에 수업을 엽니다. {lessonFormats}</span>
+              <span>{lessonFormats}</span>
             </div>
             <Link href="/#location">교육 장소 보기 ↓</Link>
           </div>
@@ -222,6 +242,8 @@ export default async function Home() {
 
       <ShowcaseGallery />
 
+      {reviews.length > 0 ? <section className="home-reviews trust-reviews" aria-labelledby="home-reviews-title"><div className="market-heading"><div><p>REAL REVIEWS</p><h2 id="home-reviews-title">참여자가 직접 들려준 이야기</h2><span>공개에 동의한 실제 참여 후기만 소개합니다.</span></div><Link href="/reviews">전체 후기 보기 →</Link></div><div className="home-review-grid">{reviews.map((review)=><article key={review.id}>{review.result_image_url?<div className="home-review-image" role="img" aria-label={`${review.nickname}님의 결과물`} style={{backgroundImage:`url(${review.result_image_url})`}}/>:<span className="home-review-quote" aria-hidden="true">“</span>}<div><small>{review.ait_meetings?.title??"AI Together 모임"}</small><p>{review.content}</p><strong>{review.nickname}</strong></div></article>)}</div></section>:null}
+
       <section id="location" className="visit-section" aria-labelledby="visit-title">
         <div>
           <p>교육 장소 및 교통 안내</p>
@@ -246,9 +268,9 @@ export default async function Home() {
           </figure>
         </a>
       </section>
-      <section className="final-cta" aria-labelledby="final-cta-title"><p>수업 예약</p><h2 id="final-cta-title">내 가게 홍보,<br />직접 시작해볼까요?</h2><span>블로그 글 한 편부터 홈페이지까지, 지금 필요한 작업부터 시작하세요. 필요한 경험과 준비 사항은 참여 전에 안내합니다.</span><div><a href={daangnUrl} target="_blank" rel="noreferrer">당근에서 수업 신청 ↗</a></div></section>
+      <section className="final-cta" aria-labelledby="final-cta-title"><p>수업 예약</p><h2 id="final-cta-title">어떤 기능을<br />만들고 싶으세요?</h2><span>당근 모임에 희망 과정과 날짜, 시간, 만들고 싶은 내용을 알려주세요. 신청 가능 여부와 일정 변경도 당근에서 확인하세요.</span><div><a href={daangnUrl} target="_blank" rel="noreferrer">당근에서 수업 신청 ↗</a></div></section>
     </main>
     <div className="mobile-apply-bar"><div><small>{lessonSchedule}</small><strong>1회 {tuition} · 2시간</strong></div><a href={daangnUrl} target="_blank" rel="noreferrer">당근에서 신청 ↗</a></div>
-    <footer className="site-footer"><div><Link className="brand footer-brand" href="/" aria-label="AI Together 홈"><span className="brand-mark">AI</span><span>Together</span></Link><p>내 가게의 블로그·홈페이지를 AI로 함께 만드는 모임</p></div><nav aria-label="하단 메뉴"><Link href="/meetings">지난 모임</Link><Link href="/guide">처음 오셨나요?</Link><Link href="/reviews">후기</Link><Link href="/contact">문의</Link><Link href="/resources">참고자료</Link></nav><small>© 2026 AI Together</small></footer>
+    <footer className="site-footer"><div><Link className="brand footer-brand" href="/" aria-label="AI Together 홈"><span className="brand-mark">AI</span><span>Together</span></Link><p>AI로 배우는 홈페이지 제작과 업무 시스템 구축</p></div><nav aria-label="하단 메뉴"><Link href="/meetings">지난 모임</Link><Link href="/guide">처음 오셨나요?</Link><Link href="/reviews">후기</Link><Link href="/contact">문의</Link><Link href="/resources">참고자료</Link></nav><small>© 2026 AI Together</small></footer>
   </>;
 }

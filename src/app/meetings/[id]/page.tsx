@@ -50,10 +50,7 @@ export default async function MeetingDetailPage({ params }: MeetingDetailPagePro
   }
 
   const activities = activityByCategory[meeting.category] ?? [];
-  const remainingSeats = Math.max(meeting.capacity - meeting.applicants, 0);
   const percentage = Math.min(Math.round((meeting.applicants / meeting.capacity) * 100), 100);
-  const isUpcoming = meeting.status === "모집 예정";
-  const isClosed = meeting.status === "모집 마감";
 
   return (
     <>
@@ -70,7 +67,7 @@ export default async function MeetingDetailPage({ params }: MeetingDetailPagePro
           </div>
 
           <div className={styles.summary}>
-            <div className={styles.tags}><span>{meeting.status}</span><span>{meeting.fee}</span><span>난이도 · {meeting.difficulty}</span></div>
+            <div className={styles.tags}><span>모임 기록</span><span>{meeting.fee}</span><span>난이도 · {meeting.difficulty}</span></div>
             <h1>{meeting.title}</h1>
             <p className={styles.subtitle}>{meeting.subtitle}</p>
             <dl className={styles.quickInfo}>
@@ -113,16 +110,12 @@ export default async function MeetingDetailPage({ params }: MeetingDetailPagePro
           </div>
 
           <aside className={styles.applyCard} aria-label="참가 신청 정보">
-            <p className={styles.cardLabel}>{meeting.status}</p>
-            <div className={styles.seats}><strong>{isUpcoming ? "곧 모집을 시작해요" : isClosed ? "신청이 마감됐어요" : `${remainingSeats}자리 남았어요`}</strong><span>{meeting.applicants}명 신청 · 정원 {meeting.capacity}명</span></div>
+            <p className={styles.cardLabel}>모임 기록</p>
+            <div className={styles.seats}><strong>당시 신청 현황</strong><span>{meeting.applicants}명 신청 · 정원 {meeting.capacity}명</span></div>
             <div className={styles.progress} aria-label={`정원 ${percentage}% 신청`}><span style={{ width: `${percentage}%` }} /></div>
             <dl><div><dt>회당 참가비</dt><dd>{meeting.fee}</dd></div><div><dt>난이도</dt><dd>{meeting.difficulty}</dd></div><div><dt>준비물</dt><dd>{meeting.supplies}</dd></div></dl>
-            {isUpcoming || isClosed ? (
-              <button type="button" disabled>{isUpcoming ? "모집 예정이에요" : "모집이 마감됐어요"}</button>
-            ) : (
-              <Link className={styles.applyButton} href={`/meetings/${meeting.id}/apply`}>참가 신청하기</Link>
-            )}
-            <p className={styles.buttonNote}>{isUpcoming ? "모집이 시작되면 신청할 수 있어요." : isClosed ? "다른 모임의 남은 자리를 확인해주세요." : "신청 정보를 안전하게 입력해주세요."}</p>
+            <Link className={styles.applyButton} href="/#lesson-guide">현재 시간표 보기</Link>
+            <p className={styles.buttonNote}>신규 수업은 당근 모임에서 신청해 주세요.</p>
             <ShareButton title={`${meeting.title} | AI Together`} text={`${meeting.date} ${meeting.time} · ${meeting.location}`} />
           </aside>
         </div>
@@ -132,8 +125,8 @@ export default async function MeetingDetailPage({ params }: MeetingDetailPagePro
 
       <footer className={styles.footer}><Link className={styles.brand} href="/" aria-label="AI Together 홈"><span>AI</span><span>Together</span></Link><small>© 2026 AI Together</small></footer>
       <aside className={styles.mobileApplyBar} aria-label="모바일 참가 신청">
-        <div><strong>{meeting.fee}</strong><span>{isUpcoming ? "모집 예정" : isClosed ? "모집 마감" : `${remainingSeats}자리 남음`}</span></div>
-        {isUpcoming || isClosed ? <button type="button" disabled>{isUpcoming ? "모집 예정" : "모집 마감"}</button>:<Link href={`/meetings/${meeting.id}/apply`}>참가 신청하기</Link>}
+        <div><strong>지난 모임</strong><span>당시 참가비 {meeting.fee}</span></div>
+        <Link href="/#lesson-guide">현재 시간표 보기</Link>
       </aside>
     </>
   );

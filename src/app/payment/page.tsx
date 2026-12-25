@@ -17,11 +17,11 @@ export default function PaymentPage() {
       <main className={styles.main} id="main-content">
         <section className={styles.card} aria-labelledby="payment-title">
           <p className={styles.kicker}>2027년 수강료 안내</p>
-          <h1 id="payment-title">내 가게 홍보 자료,<br />직접 만들어보기</h1>
+          <h1 id="payment-title">홈페이지 실습 교육<br />수강료 안내</h1>
           <p className={styles.intro}>{lessonSchedule}에 초급·중급 실습 수업을 진행합니다. {lessonFormats} 지난 모임은 해당 회차에 표시된 참가비를 확인하세요.</p>
 
           <dl className={styles.summary}>
-            <div><dt>참여 방식</dt><dd>날짜별 1회 신청</dd></div>
+            <div><dt>참여 방식</dt><dd>당근 모임에서 회차별 신청</dd></div>
             <div><dt>진행 시간</dt><dd>1회 2시간</dd></div>
             <div><dt>준비물</dt><dd>개인 노트북 필수 · 충전기</dd></div>
             <div className={styles.fee}><dt>수강료</dt><dd>1인·1회 {tuition}</dd></div>
@@ -37,7 +37,7 @@ export default function PaymentPage() {
               <CopyAccountButton />
             </div>
             <ul>
-              <li>수업은 회차별로 신청합니다.</li><li>입금자명은 신청자 이름과 같게 입력해주세요.</li>
+              <li>당근 모임에서 원하는 과정과 일정을 확인하고 신청한 뒤 입금해 주세요.</li><li>입금자명은 신청자 이름과 같게 입력해주세요.</li>
               <li>입금 확인 후 참가 확정 안내를 보내드립니다.</li>
               <li>신청 정보가 확인되지 않으면 입금 확인이 늦어질 수 있습니다.</li>
             </ul>

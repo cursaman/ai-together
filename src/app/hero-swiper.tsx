@@ -4,10 +4,9 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 const slides = [
-  { src: "/images/workshop-refresh/product.jpg", alt: "도자기 컵의 상품 사진을 휴대전화로 찍는 모습", position: "center" },
-  { src: "/images/workshop-refresh/writing.jpg", alt: "빵 사진과 노트를 펼쳐 놓고 블로그 글을 작성하는 모습", position: "center" },
   { src: "/images/workshop-refresh/site.jpg", alt: "꽃집 홈페이지를 노트북과 휴대전화에서 비교하는 모습", position: "center" },
-  { src: "/images/workshop-refresh/video.jpg", alt: "휴대전화 삼각대로 카페 음료의 세로 영상을 촬영하는 모습", position: "center" },
+  { src: "/images/showcase/btm-web.webp", alt: "BTM 빌딩의 건물 소개 홈페이지 제작 예시", position: "center" },
+  { src: "/images/btm-classroom.webp", alt: "BTM 빌딩 8층 실습 공간", position: "center" },
 ];
 
 export default function HeroSwiper() {
@@ -17,7 +16,7 @@ export default function HeroSwiper() {
 
   useEffect(() => {
     if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(() => setCurrent((index) => (index + 1) % slides.length), 3000);
+    const timer = window.setInterval(() => setCurrent((index) => (index + 1) % slides.length), 6000);
     return () => window.clearInterval(timer);
   }, [paused]);
 

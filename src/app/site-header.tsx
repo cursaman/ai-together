@@ -5,21 +5,20 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 function SectionLink({ section, className, onClick }: {
-  section: "participant-works" | "examples";
+  section: "participant-works" | "examples" | "courses";
   className?: string;
   onClick?: () => void;
 }) {
   // Native fragment navigation also works when reselecting the current section.
   return <a href={`/#${section}`} className={className} onClick={onClick}>
-    {section === "examples" ? "제작 예시" : "참여자 작품"}
+    {section === "courses" ? "교육과정" : section === "examples" ? "제작 예시" : "참여자 작품"}
   </a>;
 }
 
 const navigation = [
-  { href: "/meetings", label: "지난 모임" },
-  { href: "/guide", label: "처음 오셨나요?" },
+  { href: "/guide", label: "수강 안내" },
   { href: "/reviews", label: "후기" },
-  { href: "/contact", label: "문의" },
+  { href: "/contact", label: "장소·문의" },
   { href: "/resources", label: "참고자료" },
 ];
 
@@ -39,6 +38,7 @@ export default function SiteHeader() {
           <span className="brand-mark">AI</span><span>Together</span>
         </Link>
         <nav className="desktop-nav" aria-label="주요 메뉴">
+          <SectionLink section="courses" />
           <SectionLink section="participant-works" />
           <SectionLink section="examples" />
           {navigation.map((item) => <Link href={item.href} aria-current={isCurrentPath(pathname,item.href)?"page":undefined} key={item.href}>{item.label}</Link>)}
@@ -48,6 +48,7 @@ export default function SiteHeader() {
         <details className="mobile-menu" ref={menu}>
           <summary aria-label="메뉴 열기"><span aria-hidden="true"/><span aria-hidden="true"/><span aria-hidden="true"/></summary>
           <nav aria-label="모바일 메뉴">
+            <SectionLink section="courses" onClick={closeMenu} />
             <SectionLink section="participant-works" onClick={closeMenu} />
             <SectionLink section="examples" onClick={closeMenu} />
             {navigation.map((item) => <Link onNavigate={closeMenu} href={item.href} aria-current={isCurrentPath(pathname,item.href)?"page":undefined} key={item.href}>{item.label}</Link>)}
