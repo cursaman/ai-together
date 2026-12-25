@@ -313,3 +313,21 @@ body { background-image: radial-gradient(ellipse at 0 0, rgba(213,163,75,.09), t
 .example-more { display:block; width:min(100%,360px); margin:auto; border-color:var(--green); min-height:50px; }
 @media (max-width:1100px) { .desktop-nav { gap:14px; } }
 @media (max-width:600px) { .example-filters button { padding:8px 11px; font-size:.82rem; } }
+
+#lesson-guide { scroll-margin-top:70px; word-break:keep-all; }
+.day-card { display:flex; flex-direction:column; }
+.day-card > a { margin-top:auto; }
+.day-card dl div { align-items:center; border-top:1px solid var(--line); grid-template-columns:60px 1fr; }
+.day-card dt span { display:inline-block; border-radius:6px; padding:5px 10px; }
+.basic-level { background:#e5f3eb; color:#21523c; }
+.mid-level { background:var(--green-pale); color:var(--green); }
+.day-card dl dd { font-size:1rem; font-weight:700; }
+.lesson-facts { display:flex; align-items:center; flex-wrap:wrap; gap:12px 26px; padding:22px; margin-top:16px; border-radius:12px; background:var(--green-dark); color:white; }
+.lesson-facts a { margin-left:auto; color:#ffdfb5; font-weight:800; }
+@media(max-width:760px) {
+  #lesson-guide .compare-grid { grid-template-columns:1fr; }
+  .lesson-facts { flex-direction:column; align-items:start; font-size:.9rem; }
+  .lesson-facts a { margin-left:0; }
+  .day-card dl div { gap:4px; grid-template-columns:52px 1fr; }
+  .day-card dl dd { font-size:.9rem; }
+}

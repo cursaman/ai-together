@@ -1,24 +1,25 @@
 import Image from "next/image";
-import { daangnUrl, lessonSchedule, venue, mapUrl } from "@/lib/lesson-info";
+import { daangnUrl, lessonSchedule, tuition, venue, mapUrl } from "@/lib/lesson-info";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { InfoShell } from "../info-shell";
 import SubpageHero from "../subpage-hero";
 import styles from "../info-page.module.css";
 
-export const metadata: Metadata = { title: "문의·장소 안내 | AI Together", description: "BTM 빌딩 8층에서 진행하는 AI 교습의 위치, 교통편과 주차 방법을 안내합니다." };
+export const metadata: Metadata = { title: "문의·장소 안내 | AI Together", description: "BTM 빌딩 8층에서 진행하는 AI 교육의 위치, 교통편과 주차 방법을 안내합니다." };
 
 
 export default function ContactPage() {
-  return <InfoShell><main className={styles.main} id="main-content"><SubpageHero eyebrow="CONTACT & LOCATION" title={<>궁금한 점은 편하게<br />물어보세요.</>} description="1:1 교습은 매일 오전 10시와 오후 3시에 진행합니다. 만들고 싶은 블로그나 홈페이지, 희망 날짜와 시간을 당근 모임에 알려주세요." image="/images/btm-projector.webp" imageAlt="강의실 벽에 노트북 화면을 비추는 빔프로젝터" /><section className={styles.section} aria-labelledby="contact-title"><p className={styles.sectionKicker}>INFORMATION</p><h2 id="contact-title">문의와 장소 안내</h2><div className={styles.contactGrid}><article className={styles.card}><span aria-hidden="true">💬</span><h3>당근 모임 문의</h3><p>참가비와 예약 가능한 시간을 당근에서 확인하세요.</p><div className={styles.actions}><a className={styles.primary} href={daangnUrl} target="_blank" rel="noreferrer">당근에서 신청하기 ↗</a></div></article><article className={styles.card}><span aria-hidden="true">📍</span><h3>{venue.name}</h3>
+  return <InfoShell><main className={styles.main} id="main-content"><SubpageHero eyebrow="CONTACT & LOCATION" title={<>궁금한 점은 편하게<br />물어보세요.</>} description="2027년 매주 수요일과 토요일에 초급·중급 실습 수업을 진행합니다. 만들고 싶은 블로그나 홈페이지, 희망 날짜와 시간을 당근 모임에 알려주세요." image="/images/btm-projector.webp" imageAlt="강의실 벽에 노트북 화면을 비추는 빔프로젝터" /><section className={styles.section} aria-labelledby="contact-title"><p className={styles.sectionKicker}>INFORMATION</p><h2 id="contact-title">문의와 장소 안내</h2><div className={styles.contactGrid}><article className={styles.card}><span aria-hidden="true">💬</span><h3>당근 모임 문의</h3><p>원하는 날짜와 수업 레벨, 시간을 알려주세요.</p><div className={styles.actions}><a className={styles.primary} href={daangnUrl} target="_blank" rel="noreferrer">당근에서 신청하기 ↗</a></div></article><article className={styles.card}><span aria-hidden="true">📍</span><h3>{venue.name}</h3>
           <address>{venue.address}<br />{venue.landmark}</address>
           <ul>
             <li>{venue.transit}</li>
             <li>{venue.parking} · <a href="#parking">차량 제한 보기 ↓</a></li><li>와이파이 접속 방법은 강의실에서 안내받으세요.</li>
-            <li>1:1 교습 · {lessonSchedule}</li>
-            <li>개인 노트북·충전기·가게 소개와 사진 지참</li>
+            <li>{lessonSchedule} · 1회 2시간 · {tuition}</li>
+            <li>개인 노트북 필수 · 충전기 지참</li>
           </ul>
           <div className={styles.actions}>
-            <a className={styles.primary} href={venue.website} target="_blank" rel="noreferrer">건물 안내 홈페이지 ↗</a>
+            <Link className={styles.secondary} href="/#lesson-guide">시간표 보기 →</Link><a className={styles.primary} href={venue.website} target="_blank" rel="noreferrer">건물 안내 홈페이지 ↗</a>
             <a className={styles.secondary} href={mapUrl} target="_blank" rel="noreferrer">카카오맵 보기 ↗</a>
           </div>
         </article></div></section>
@@ -45,5 +46,5 @@ export default function ContactPage() {
           </a>
         </div>
       </section>
-      <section className={styles.section} aria-labelledby="faq-title"><p className={styles.sectionKicker}>FAQ</p><h2 id="faq-title">자주 묻는 질문</h2><div className={styles.faq}><details><summary>AI나 코딩을 몰라도 되나요?</summary><p>괜찮습니다. 주제 실습부터 참여할 수 있습니다. 프로젝트 모임은 필요한 경험과 이전 진행 내용을 당근 모임에서 먼저 확인해주세요.</p></details><details><summary>지하철로 어떻게 가나요?</summary><p>{venue.transit} 거리입니다. {venue.landmark}에 있는 {venue.name}으로 오세요.</p></details><details><summary>무엇을 가져가야 하나요?</summary><p>개인 노트북과 충전기, 가게 소개와 상품·서비스 사진을 준비해주세요. 가격, 위치, 문의 방법과 기존 블로그·홈페이지 주소가 있으면 함께 가져오세요.</p></details><details><summary>홍보를 대신 해주는 곳인가요?</summary><p>대행 서비스가 아니라, 내 사업 자료로 블로그와 홈페이지를 직접 만들고 수정하는 실습 모임입니다. 매출이나 검색 상위 노출을 보장하지 않습니다. 도구 유료 요금이나 도메인 비용이 필요한 경우 사용 전에 확인합니다.</p></details><details><summary>주차할 수 있나요?</summary><p>BTM 빌딩의 타워형 기계식 주차장을 이용하실 수 있습니다. 직접 주차하는 방식입니다.</p></details><details><summary>언제 교습을 받을 수 있나요?</summary><p>{lessonSchedule}에 진행합니다. 예약 가능 여부는 당근에서 확인해주세요.</p></details></div></section></main></InfoShell>;
+      <section className={styles.section} aria-labelledby="faq-title"><p className={styles.sectionKicker}>FAQ</p><h2 id="faq-title">자주 묻는 질문</h2><div className={styles.faq}><details><summary>AI나 코딩을 몰라도 되나요?</summary><p>괜찮습니다. 주제 실습부터 참여할 수 있습니다. 프로젝트 모임은 필요한 경험과 이전 진행 내용을 당근 모임에서 먼저 확인해주세요.</p></details><details><summary>지하철로 어떻게 가나요?</summary><p>{venue.transit} 거리입니다. {venue.landmark}에 있는 {venue.name}으로 오세요.</p></details><details><summary>무엇을 가져가야 하나요?</summary><p>개인 노트북과 충전기, 가게 소개와 상품·서비스 사진을 준비해주세요. 가격, 위치, 문의 방법과 기존 블로그·홈페이지 주소가 있으면 함께 가져오세요.</p></details><details><summary>홍보를 대신 해주는 곳인가요?</summary><p>대행 서비스가 아니라, 내 사업 자료로 블로그와 홈페이지를 직접 만들고 수정하는 실습 모임입니다. 매출이나 검색 상위 노출을 보장하지 않습니다. 도구 유료 요금이나 도메인 비용이 필요한 경우 사용 전에 확인합니다.</p></details><details><summary>주차할 수 있나요?</summary><p>BTM 빌딩의 타워형 기계식 주차장을 이용하실 수 있습니다. 직접 주차하는 방식입니다.</p></details><details><summary>언제 교육을 받을 수 있나요?</summary><p>{lessonSchedule}에 진행합니다. 토요일은 오후 수업만 있습니다. 예약 가능 여부는 당근에서 확인해주세요.</p></details></div></section></main></InfoShell>;
 }

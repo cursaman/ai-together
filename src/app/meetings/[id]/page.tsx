@@ -77,7 +77,7 @@ export default async function MeetingDetailPage({ params }: MeetingDetailPagePro
               <div><dt>📅 날짜</dt><dd>{meeting.date}</dd></div>
               <div><dt>🕒 시간</dt><dd>{meeting.time}</dd></div>
               <div><dt>📍 모임 장소</dt><dd>{meeting.location}</dd></div>
-              <div><dt>1:1 교습</dt><dd><Link href="/#location">{venue.name} · 교통 안내 →</Link></dd></div>
+              <div><dt>2027년 교육</dt><dd><Link href="/#location">{venue.name} · 교통 안내 →</Link></dd></div>
               <div><dt>🎒 준비물</dt><dd>{meeting.supplies}</dd></div>
             </dl>
           </div>
@@ -108,7 +108,7 @@ export default async function MeetingDetailPage({ params }: MeetingDetailPagePro
             </section>
 
             <section className={styles.notice} aria-labelledby="notice-title">
-              <span aria-hidden="true">💻</span><div><h2 id="notice-title">가게 자료와 노트북을 준비해주세요</h2><p>참가비는 회당 10,000원입니다. 가게 소개·상품 사진·개인 노트북과 충전기를 준비하고, 프로젝트 모임은 이전 진행 내용과 준비 사항을 참여 전에 확인해주세요.</p></div>
+              <span aria-hidden="true">💻</span><div><h2 id="notice-title">가게 자료와 노트북을 준비해주세요</h2><p>이 모임의 참가비는 {meeting.fee}입니다. 가게 소개·상품 사진·개인 노트북과 충전기를 준비하고, 프로젝트 모임은 이전 진행 내용과 준비 사항을 참여 전에 확인해주세요.</p></div>
             </section>
           </div>
 

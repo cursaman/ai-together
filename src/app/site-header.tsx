@@ -43,7 +43,7 @@ export default function SiteHeader() {
           <SectionLink section="examples" />
           {navigation.map((item) => <Link href={item.href} aria-current={isCurrentPath(pathname,item.href)?"page":undefined} key={item.href}>{item.label}</Link>)}
         </nav>
-        <Link className="nav-cta" href="/#lesson-guide">1:1 교습 안내</Link>
+        <Link className="nav-cta" href="/#lesson-guide">시간표·수강료</Link>
         <SectionLink section="participant-works" className="mobile-works" onClick={closeMenu} />
         <details className="mobile-menu" ref={menu}>
           <summary aria-label="메뉴 열기"><span aria-hidden="true"/><span aria-hidden="true"/><span aria-hidden="true"/></summary>
@@ -51,7 +51,7 @@ export default function SiteHeader() {
             <SectionLink section="participant-works" onClick={closeMenu} />
             <SectionLink section="examples" onClick={closeMenu} />
             {navigation.map((item) => <Link onNavigate={closeMenu} href={item.href} aria-current={isCurrentPath(pathname,item.href)?"page":undefined} key={item.href}>{item.label}</Link>)}
-            <Link onNavigate={closeMenu} className="mobile-menu-cta" href="/#lesson-guide">1:1 교습 안내 →</Link>
+            <Link onNavigate={closeMenu} className="mobile-menu-cta" href="/#lesson-guide">시간표·수강료 →</Link>
           </nav>
         </details>
       </div>

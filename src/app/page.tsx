@@ -1,5 +1,5 @@
 import ShowcaseGallery from "./showcase-gallery";
-import { daangnUrl, lessonSchedule, venue, mapUrl } from "@/lib/lesson-info";
+import { daangnUrl, lessonSchedule, timetable, tuition, venue, mapUrl } from "@/lib/lesson-info";
 import Image from "next/image";
 import Link from "next/link";
 import HeroSwiper from "./hero-swiper";
@@ -114,10 +114,10 @@ export default async function Home() {
     <main id="main-content" className="home-editorial">
       <section className="market-hero conversion-hero" aria-labelledby="hero-title">
         <div className="market-hero-copy">
-          <p>소상공인·개인사업자를 위한 1:1 AI 교습</p>
+          <p>소상공인·개인사업자를 위한 AI 실습 교육</p>
           <h1 id="hero-title">내 가게를 알리는<br />블로그와 홈페이지</h1>
           <span>가게 소개 글과 상품 사진부터 홈페이지 제작·공개까지, 내 사업에 필요한 홍보 자료를 함께 만듭니다.</span>
-          <strong className="hero-beginner">{lessonSchedule}</strong>
+          <strong className="hero-beginner"><a href="#lesson-guide">{lessonSchedule} · 시간표 보기 ↓</a></strong>
           <div className="hero-choice-card">
             <a href={daangnUrl} target="_blank" rel="noreferrer">당근에서 예약 가능 시간 확인하기 ↗</a>
           </div>
@@ -127,9 +127,9 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="proof-strip" aria-label="모임 핵심 정보"><span><b>1:1 교습</b>내 사업에 맞춰 실습</span><span><b>매일 두 시간대</b>오전 10시 · 오후 3시</span><span><b>개인 노트북</b>충전기와 함께 준비</span><span><b><a href="#location">{venue.name} ↓</a></b>사직역 도보 약 10분</span></section>
+      <section className="proof-strip" aria-label="모임 핵심 정보"><span><b>실습 중심 교육</b>초급 · 중급</span><span><b>1회 {tuition}</b>수업당 2시간</span><span><b>개인 노트북 필수</b>충전기 지참</span><span><b><a href="#location">{venue.name} ↓</a></b>사직역 도보 약 10분</span></section>
 
-      <section className="story-section conversion-story" aria-labelledby="story-title"><div><p>교습 소개</p><h2 id="story-title">배운 내용을 바로,<br />내 가게 홍보에.</h2><p>가게 소개와 상품·서비스 사진을 가져오세요. 고객이 궁금해하는 내용을 블로그 글로 쓰고, 서비스·위치·문의 방법이 담긴 홈페이지를 직접 만듭니다. 완성 후에도 내용을 수정하고 운영하는 방법을 함께 익힙니다.</p><Link className="button button-primary" href="/reviews">모임 참여 후기 보기 →</Link></div><div className="story-images">
+      <section className="story-section conversion-story" aria-labelledby="story-title"><div><p>교육 소개</p><h2 id="story-title">배운 내용을 바로,<br />내 가게 홍보에.</h2><p>가게 소개와 상품·서비스 사진을 가져오세요. 고객이 궁금해하는 내용을 블로그 글로 쓰고, 서비스·위치·문의 방법이 담긴 홈페이지를 직접 만듭니다. 완성 후에도 내용을 수정하고 운영하는 방법을 함께 익힙니다.</p><Link className="button button-primary" href="/reviews">모임 참여 후기 보기 →</Link></div><div className="story-images">
         <picture>
           <source media="(prefers-reduced-motion: no-preference)" srcSet="/images/sunlight-loop-web.gif" type="image/gif" />
           <Image
@@ -144,7 +144,37 @@ export default async function Home() {
       {reviews.length > 0 ? <section className="home-reviews trust-reviews" aria-labelledby="home-reviews-title"><div className="market-heading"><div><p>REAL REVIEWS</p><h2 id="home-reviews-title">참여자가 직접 들려준 이야기</h2><span>공개에 동의한 실제 참여 후기만 소개합니다.</span></div><Link href="/reviews">전체 후기 보기 →</Link></div><div className="home-review-grid">{reviews.map((review)=><article key={review.id}>{review.result_image_url?<div className="home-review-image" role="img" aria-label={`${review.nickname}님의 결과물`} style={{backgroundImage:`url(${review.result_image_url})`}}/>:<span className="home-review-quote" aria-hidden="true">“</span>}<div><small>{review.ait_meetings?.title??"AI Together 모임"}</small><p>{review.content}</p><strong>{review.nickname}</strong></div></article>)}</div></section>:null}
 
       <div className="course-panel">
-        <section className="course-compare" id="lesson-guide" aria-labelledby="compare-title"><div className="market-heading"><div><p>1:1 교습 안내</p><h2 id="compare-title">목표에 맞게 선택하세요</h2><span>가게 홍보 글·사진이나 홈페이지 중 필요한 작업을 골라 1:1로 배울 수 있어요.</span></div></div><div className="compare-grid"><article><div className="compare-card-heading"><span>가볍게 시작</span><h3>주제 실습</h3></div><dl><div><dt>추천 대상</dt><dd>내 가게 소개 글·사진을 직접 만들고 싶은 분</dd></div><div><dt>수업 시간</dt><dd>{lessonSchedule}</dd></div><div><dt>완성 결과</dt><dd>가게 소개 글·블로그 초안·홍보 이미지</dd></div></dl><a href={daangnUrl} target="_blank" rel="noreferrer">당근에서 주제 실습 신청 ↗</a></article><article className="compare-featured"><div className="compare-card-heading"><span>내 사업에 맞게 제작</span><h3>홈페이지 제작</h3></div><dl><div><dt>추천 대상</dt><dd>사업 홈페이지를 만들거나 개선하고 싶은 분</dd></div><div><dt>수업 시간</dt><dd>{lessonSchedule}</dd></div><div><dt>완성 결과</dt><dd>서비스·위치·문의 안내 페이지 제작·개선</dd></div></dl><a href={daangnUrl} target="_blank" rel="noreferrer">당근에서 홈페이지 교습 신청 ↗</a></article></div></section>
+        <section className="course-compare" id="lesson-guide" aria-labelledby="compare-title">
+          <div className="market-heading">
+            <div>
+              <p>2027년 · 실습 중심 교육</p>
+              <h2 id="compare-title">교육 일정 및 수강료</h2>
+              <span>매주 수요일과 토요일에 초급·중급 수업을 진행합니다. 원하는 반과 시간을 골라 당근에서 신청하세요.</span>
+            </div>
+            <Link href="/#location">교육 장소 보기 ↓</Link>
+          </div>
+          <div className="compare-grid">
+            {timetable.map(({ day, classes }) => (
+              <article key={day} className="day-card">
+                <div className="compare-card-heading"><span>매주</span><h3>{day}</h3></div>
+                <dl>
+                  {classes.map(({ level, time }) => (
+                    <div key={time}>
+                      <dt><span className={level === "초급" ? "basic-level" : "mid-level"}>{level}</span></dt>
+                      <dd>{time}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <a href={daangnUrl} target="_blank" rel="noreferrer">{day} 수업 신청 ↗</a>
+              </article>
+            ))}
+          </div>
+          <div className="lesson-facts">
+            <strong>수강료 1회 {tuition} · 2시간</strong>
+            <span>개인 노트북 필수 · 충전기 지참</span>
+            <Link href="/payment">수강료 안내 →</Link>
+          </div>
+        </section>
       </div>
 
       <section className="how-section" aria-labelledby="how-title"><div className="market-heading centered light"><div><p>참여 방법</p><h2 id="how-title">처음이어도 3단계면 충분해요</h2></div></div><ol>{steps.map((step) => <li key={step.number}><span>{step.number}</span><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol><Link className="button button-light" href="/guide">처음 오신 분 안내 →</Link></section>
@@ -201,11 +231,11 @@ export default async function Home() {
             <li><strong>위치</strong><span>{venue.landmark}</span></li>
             <li><strong>지하철</strong><span>{venue.transit}</span></li>
             <li><strong>주차</strong><span>{venue.parking} <Link className="text-link" href="/contact#parking">차량 제한 확인 →</Link></span></li>
-            <li><strong>준비물</strong><span>개인 노트북·충전기·가게 소개·상품 사진</span></li>
+            <li><strong>준비물</strong><span>개인 노트북 필수 · 충전기 · 가게 소개와 상품 사진</span></li>
           </ul>
           <div className="venue-links">
             <a className="text-link" href={mapUrl} target="_blank" rel="noreferrer">카카오맵 보기 ↗</a>
-            <Link className="text-link" href="/contact">교습 문의 및 이용 안내 →</Link>
+            <Link className="text-link" href="/contact">교육 문의 및 이용 안내 →</Link>
           </div>
         </div>
         <a className="visit-menu" href={venue.website} target="_blank" rel="noreferrer">
@@ -215,9 +245,9 @@ export default async function Home() {
           </figure>
         </a>
       </section>
-      <section className="final-cta" aria-labelledby="final-cta-title"><p>1:1 교습 예약</p><h2 id="final-cta-title">내 가게 홍보,<br />직접 시작해볼까요?</h2><span>블로그 글 한 편부터 홈페이지까지, 지금 필요한 작업부터 시작하세요. 필요한 경험과 준비 사항은 참여 전에 안내합니다.</span><div><a href={daangnUrl} target="_blank" rel="noreferrer">당근에서 1:1 교습 신청 ↗</a></div></section>
+      <section className="final-cta" aria-labelledby="final-cta-title"><p>수업 예약</p><h2 id="final-cta-title">내 가게 홍보,<br />직접 시작해볼까요?</h2><span>블로그 글 한 편부터 홈페이지까지, 지금 필요한 작업부터 시작하세요. 필요한 경험과 준비 사항은 참여 전에 안내합니다.</span><div><a href={daangnUrl} target="_blank" rel="noreferrer">당근에서 수업 신청 ↗</a></div></section>
     </main>
-    <div className="mobile-apply-bar"><div><small>{lessonSchedule}</small><strong>1:1 교습</strong></div><a href={daangnUrl} target="_blank" rel="noreferrer">당근에서 신청 ↗</a></div>
+    <div className="mobile-apply-bar"><div><small>{lessonSchedule}</small><strong>1회 {tuition} · 2시간</strong></div><a href={daangnUrl} target="_blank" rel="noreferrer">당근에서 신청 ↗</a></div>
     <footer className="site-footer"><div><Link className="brand footer-brand" href="/" aria-label="AI Together 홈"><span className="brand-mark">AI</span><span>Together</span></Link><p>내 가게의 블로그·홈페이지를 AI로 함께 만드는 모임</p></div><nav aria-label="하단 메뉴"><Link href="/meetings">지난 모임</Link><Link href="/guide">처음 오셨나요?</Link><Link href="/reviews">후기</Link><Link href="/contact">문의</Link><Link href="/resources">참고자료</Link></nav><small>© 2026 AI Together</small></footer>
   </>;
 }

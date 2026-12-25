@@ -56,14 +56,14 @@ export default async function MeetingsPage({ searchParams }: MeetingsPageProps) 
         <SubpageHero
           eyebrow="FIND YOUR TOGETHER"
           title={<>내 가게에 필요한<br />홍보 작업을 골라요.</>}
-          description="블로그 글·가게 사진·홈페이지를 직접 만드는 모임입니다. 참가비는 회당 10,000원이며 프로젝트 모임은 이전 진행 내용을 확인해주세요."
+          description="블로그 글·가게 사진·홈페이지를 직접 만드는 모임입니다. 지난 모임의 내용과 당시 참가비를 확인할 수 있습니다."
           image="/images/workshop-refresh/meetings.jpg"
           imageAlt="한 테이블에서 각자의 노트북으로 홍보 프로젝트를 실습하는 참여자"
           standalone
         />
 
         <section className={styles.listSection} aria-labelledby="meeting-list-title">
-          <p>아래 장소는 각 모임 당시의 장소입니다. <Link href="/#location">현재 교육 장소 · {venue.name} →</Link>  <Link href="/#lesson-guide">현재 1:1 교습 안내 보기 →</Link></p>
+          <p>아래 장소는 각 모임 당시의 장소입니다. <Link href="/#location">현재 교육 장소 · {venue.name} →</Link>  <Link href="/#lesson-guide">2027년 시간표·수강료 보기 →</Link></p>
           <div className={styles.courseFilters} aria-label="과정 유형 필터">
             {courseTypes.map((item) => <Link className={selectedCourse === item ? styles.selectedCourse : ""} href={filterHref(item, selectedCategory)} key={item} aria-current={selectedCourse === item ? "page" : undefined}><span>{item === "주제 실습" ? "2시간" : item === "프로젝트 모임" ? "회차별 신청" : "모두 보기"}</span><strong>{item}</strong></Link>)}
           </div>
