@@ -145,7 +145,7 @@ export default async function Home() {
               <li>GitHub에 소스 저장, Vercel로 공개하고 다시 수정하기</li>
             </ul>
             <p><b>실습 예시</b> 가게 소개, 메뉴판, 오시는 길이 담긴 홈페이지</p>
-            <a href={daangnUrl} target="_blank" rel="noreferrer">당근에서 초급반 신청 ↗</a>
+            <div className="course-links"><Link href="/guide#basic">초급 학습 순서 →</Link><a href={daangnUrl} target="_blank" rel="noreferrer">당근에서 초급반 신청 ↗</a></div>
           </article>
           <article>
             <strong>중급 · 1:1 맞춤 교습</strong>
@@ -157,9 +157,10 @@ export default async function Home() {
               <li>예약, 고객, 주문, 재고 관리와 현황판 만들기</li>
             </ul>
             <p><b>실습 예시</b> 예약 요청을 확인하고 처리 상태를 바꾸는 관리 화면</p>
-            <a href={daangnUrl} target="_blank" rel="noreferrer">당근에서 중급반 신청 ↗</a>
+            <div className="course-links"><Link href="/guide#advanced">중급 학습 순서 →</Link><a href={daangnUrl} target="_blank" rel="noreferrer">당근에서 중급반 신청 ↗</a></div>
           </article>
         </div>
+        <p className="path-note"><Link className="text-link" href="/setup">수업 준비하기 →</Link></p>
         <p className="path-note">직접 만들며 배우는 수업입니다. 작업 범위와 숙련도에 따라 여러 회차가 필요할 수 있습니다. AI 도구, 도메인, 서버 등 유료 서비스는 사용 전에 비용을 확인합니다.</p>
       </section>
 

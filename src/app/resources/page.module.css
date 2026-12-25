@@ -19,3 +19,12 @@
 .notice h2 { margin:0 0 8px; font-size:1.15rem; }
 .notice p { margin:0; color:#5f5949; line-height:1.7; }
 @media (max-width:700px) { .main{width:calc(100% - var(--page-gutter) * 2);padding:0 0 70px}.hero{margin-top:28px;padding:42px 26px;border-radius:14px}.section{padding-top:58px;gap:54px}.grid{grid-template-columns:1fr}.groupHeading{align-items:flex-start}.notice{padding:22px 18px} }
+
+.practice { margin-top:48px; }
+.practice h2 { margin-bottom:8px; font-size:clamp(1.7rem,3vw,2.5rem); }
+.practice > a { display:inline-block; padding:12px 0; font-weight:800; color:var(--green); }
+.practice article,.practice details { padding:clamp(18px,3vw,28px); border:1px solid var(--line); border-radius:14px; background:white; }
+.practice details { margin-top:12px; }
+.practice summary { cursor:pointer; font-weight:800; }
+.practice h3 { margin:0 0 12px; }
+.practice blockquote { margin:18px 0 0; padding:18px; background:#f0f5f9; border-radius:10px; line-height:1.8; }

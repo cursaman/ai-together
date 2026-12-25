@@ -57,3 +57,13 @@
 .wifi a { min-width:0; color:var(--green); font-weight:800; }
 .wifi img { display:block; width:100%; height:auto; border-radius:10px; margin-bottom:12px; }
 @media(max-width:800px) { .wifi { grid-template-columns:1fr; gap:20px; } }
+
+.track { scroll-margin-top:94px; padding:clamp(18px,3vw,36px); border:1px solid var(--line); border-top:5px solid var(--tone); border-radius:16px; background:white; --tone:#116349; }
+.track + .track { --tone:#2459a2; }
+.track > p,.track a,.track li::marker { color:var(--tone); font-weight:800; }
+.track > p { margin:0 0 8px; }
+.track h3 { margin:0; font-size:clamp(1.3rem,2vw,1.65rem); letter-spacing:-.04em; }
+.track ol { padding-left:1.6rem; list-style:decimal-leading-zero; }
+.track li { padding:14px 0 14px 6px; border-top:1px solid var(--line); }
+.track li p { margin:5px 0 0; line-height:1.7; color:#465363; }
+.track a { display:inline-block; padding:10px 0; }

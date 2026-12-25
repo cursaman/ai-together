@@ -19,7 +19,7 @@ const navigation = [
   { href: "/guide", label: "수강 안내" },
   { href: "/reviews", label: "후기" },
   { href: "/contact", label: "장소·문의" },
-  { href: "/resources", label: "참고자료" },
+  { href: "/setup", label: "수업 준비" },
 ];
 
 function isCurrentPath(pathname: string, href: string) {

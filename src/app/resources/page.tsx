@@ -1,11 +1,12 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { InfoShell } from "../info-shell";
 import SubpageHero from "../subpage-hero";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "가게 홍보·홈페이지 참고자료 | AI Together",
-  description: "가게 소개, 블로그 글과 홈페이지를 직접 만드는 데 필요한 학습·디자인 자료를 안내합니다.",
+  title: "홈페이지 실습 자료실 | AI Together",
+  description: "초급 홈페이지와 중급 관리자 화면 실습 예문, 배포 점검표와 학습 자료를 제공합니다.",
 };
 
 const groups = [
@@ -49,8 +50,36 @@ const groups = [
 
 export default function ResourcesPage() {
   return <InfoShell><main className={styles.main} id="main-content">
-    <SubpageHero eyebrow="LEARNING & CREATION RESOURCES" title={<>가게 홍보를 직접 만드는<br />든든한 참고자료.</>} description="블로그 글과 가게 소개를 준비하고 홈페이지를 제작·수정할 때 참고할 자료를 모았습니다. 필요한 도구부터 선택해 활용하세요." image="/images/workshop-refresh/resources.jpg" imageAlt="노트북과 스케치북, 색상 견본이 놓인 홈페이지 제작 작업대" />
-    <section className={styles.section} aria-labelledby="business-preparation"><h2 id="business-preparation">도구를 열기 전에, 내 가게부터 정리해요</h2><div className={styles.notice}><h3>실습에 가져올 자료</h3><ol><li>가게 이름과 업종, 주로 찾아오는 고객</li><li>대표 상품·서비스, 실제 가격과 자주 받는 질문</li><li>직접 사용 가능한 가게·상품 사진과 소개 사례</li><li>영업시간, 위치, 문의 방법과 기존 블로그·홈페이지 주소</li></ol><p>AI가 쓴 내용은 실제 정보와 비교해 수정합니다. 도구의 유료 요금·도메인 비용은 사용 전에 확인하며 계정 비밀번호는 공유하지 않습니다.</p></div></section>
+    <SubpageHero eyebrow="LEARNING & CREATION RESOURCES" title={<>홈페이지<br />실습 자료실</>} description="예문 속 업종과 기능을 내 프로젝트에 맞게 바꿔 보세요. 한 번에 한 가지씩 요청하고 결과를 확인해 주세요." image="/images/workshop-refresh/resources.jpg" imageAlt="노트북과 스케치북, 색상 견본이 놓인 홈페이지 제작 작업대" />
+    <section className={styles.practice} aria-labelledby="practice-title">
+      <h2 id="practice-title">첫 요청부터 공개까지</h2>
+      <Link href="/setup">계정과 프로그램 준비하기 →</Link>
+      <div className={styles.grid}>
+        <article>
+          <h3>초급 · 꽃집 홈페이지</h3>
+          <p>꽃집 이름과 사진, 영업시간을 준비하세요. 먼저 ChatGPT에서 소개 문구를 정리하고 Codex에 아래처럼 요청해 보세요.</p>
+          <blockquote>작은 꽃집을 소개하는 홈페이지를 만들어 줘. 대표 꽃다발 3개와 가격을 카드로 보여주고, 아래에는 영업시간과 위치를 넣어 줘. 휴대폰에서는 한 줄에 한 상품씩 보여 줘.</blockquote>
+        </article>
+        <article>
+          <h3>중급 · 예약 관리 화면</h3>
+          <p>예약을 받고 처리하는 순서를 적으세요. 실제 고객 정보 없이 화면부터 만들어 봅니다.</p>
+          <blockquote>기존 홈페이지에 관리자용 예약 목록을 추가해 줘. 가상 예약 5건으로 날짜와 처리 상태를 보여 주고, 대기 중인 예약만 골라 승인할 수 있게 해 줘. 실제 데이터 연결과 배포는 보류해 줘.</blockquote>
+        </article>
+      </div>
+      <details><summary>수정하거나 오류를 해결할 때</summary>
+        <p>어느 화면에서 무엇을 했는지, 예상한 결과와 실제 결과가 어떻게 다른지 알려주세요. 오류 메시지에서 개인 정보와 비밀키를 지운 뒤 전달하세요.</p>
+        <blockquote>휴대폰에서 가격이 사진과 겹쳐 보여. 원인을 확인하고 상품 카드만 수정해 줘. 다른 화면은 유지하고 PC와 모바일에서 확인한 결과를 알려 줘.</blockquote>
+      </details>
+      <details><summary>GitHub 저장과 Vercel 배포 점검표</summary>
+        <ol>
+          <li>수정한 파일과 사진을 확인하고 비밀번호, 비밀키, 실제 고객 자료가 없는지 확인합니다.</li>
+          <li>빌드와 주요 버튼을 검사합니다. 관리자 기능은 권한 없는 사용자가 접근하지 못하는지 확인합니다.</li>
+          <li>대상 저장소와 브랜치를 확인하고 GitHub에 저장합니다.</li>
+          <li>Vercel에서 해당 변경의 배포가 완료되면 운영 주소를 PC와 휴대전화에서 다시 열어 봅니다.</li>
+        </ol>
+      </details>
+      <Link href="/#examples">과정별 제작 예시 보기 →</Link>
+    </section>
     <section className={styles.section} aria-label="참고 사이트 목록">{groups.map((group)=><div className={styles.group} key={group.title}><div className={styles.groupHeading}><span aria-hidden="true">{group.icon}</span><div><h2>{group.title}</h2><p>{group.description}</p></div></div><div className={styles.grid}>{group.links.map((link)=><a href={link.url} target="_blank" rel="noreferrer" key={link.name}><div><strong>{link.name}</strong><p>{link.text}</p></div><span aria-hidden="true">↗</span></a>)}</div></div>)}</section>
     <aside className={styles.notice}><span aria-hidden="true">!</span><div><h2>사용 전에 확인해주세요</h2><p>사이트마다 무료·유료 범위와 출처 표시 조건이 다릅니다. 이미지와 아이콘을 내려받아 사용할 때는 해당 사이트의 라이선스를 먼저 확인해주세요.</p></div></aside>
   </main></InfoShell>;
