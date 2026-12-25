@@ -11,6 +11,8 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+const accountNumber = "3333-15-8149877";
+
 export default function PaymentPage() {
   return (
     <InfoShell>
@@ -33,8 +35,8 @@ export default function PaymentPage() {
               <h2 id="bank-title">수강료 입금 안내</h2>
             </div>
             <div className={styles.bank}>
-              <div><span>카카오뱅크</span><strong>3333-02-3341781</strong><small>예금주 최경수</small></div>
-              <CopyAccountButton />
+              <div><span>카카오뱅크</span><strong>{accountNumber}</strong></div>
+              <CopyAccountButton accountNumber={accountNumber} />
             </div>
             <ul>
               <li>당근 모임에서 원하는 과정과 일정을 확인하고 신청한 뒤 입금해 주세요.</li><li>입금자명은 신청자 이름과 같게 입력해주세요.</li>

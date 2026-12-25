@@ -3,13 +3,11 @@
 import { useState } from "react";
 import styles from "./page.module.css";
 
-const accountNumber = "3333023341781";
-
-export function CopyAccountButton() {
+export function CopyAccountButton({ accountNumber }: { accountNumber: string }) {
   const [copied, setCopied] = useState(false);
 
   async function copyAccount() {
-    await navigator.clipboard.writeText(accountNumber);
+    await navigator.clipboard.writeText(accountNumber.replaceAll("-", ""));
     setCopied(true);
     window.setTimeout(() => setCopied(false), 2000);
   }
