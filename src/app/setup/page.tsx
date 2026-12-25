@@ -34,8 +34,10 @@ export default function SetupPage() {
       <h2 id="materials-title">과정에 맞춰 준비해 주세요</h2>
       <div className={styles.cards}>
         <article>
-          <h3>초급 · 홈페이지 기초 제작</h3>
-          <p>가게 이름과 소개 문구, 사용 가능한 사진, 영업시간과 문의 방법을 준비하세요. 마음에 드는 사이트 주소도 도움이 됩니다.</p>
+          <h3>초급 · 홈페이지 제작과 검색 등록</h3>
+          <p>가게 이름과 소개 문구, 사용 가능한 사진, 영업시간과 문의 방법을 준비하세요. 검색 등록 실습에는 구글과 네이버 계정이 필요합니다.</p>
+          <p>원하는 주소를 2~3개 생각해 오세요. 도메인은 미리 구매하지 않아도 됩니다. 이미 소유한 경우 DNS 설정에 접근할 수 있는지 확인하세요.</p>
+          <p><Link href="/#domains">도메인 등록 사이트 비교하기 →</Link></p>
           <Link href="/guide#basic">초급 학습 순서 →</Link>
         </article>
         <article>

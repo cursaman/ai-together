@@ -6,13 +6,14 @@ import { InfoShell } from "../info-shell";
 import SubpageHero from "../subpage-hero";
 import styles from "../info-page.module.css";
 
-export const metadata: Metadata = { title: "교육과정과 수강 안내 | AI Together", description: "홈페이지 기초 제작과 관리자·업무 시스템 구축 과정의 준비물과 신청 방법을 안내합니다." };
+export const metadata: Metadata = { title: "교육과정과 수강 안내 | AI Together", description: "홈페이지 제작, 도메인 연결, SEO·GEO와 구글·네이버 검색 등록, 관리자·업무 시스템 구축 과정의 준비물과 신청 방법을 안내합니다." };
 
 
 export default function GuidePage() {
   return <InfoShell><main className={styles.main} id="main-content"><SubpageHero eyebrow="FIRST VISIT" title={<>어떤 순서로<br />배우나요?</>} description={lessonFormats} image="/images/studio/guide.webp" imageAlt="단계별 홈페이지 실습을 표현한 계단과 체크리스트 일러스트" />
       <div className={styles.actions}>
         <a className={styles.secondary} href="#basic">초급 과정 ↓</a>
+        <Link className={styles.secondary} href="/#domains">도메인 등록 사이트 →</Link>
         <a className={styles.secondary} href="#advanced">중급 과정 ↓</a>
         <Link className={styles.primary} href="/setup">수업 준비하기 →</Link>
       </div>

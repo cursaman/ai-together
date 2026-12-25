@@ -1,3 +1,4 @@
+import SearchLesson from "./search-lesson";
 import StudioIcon from "./studio-icon";
 import Instructor from "./instructor";
 import ShowcaseGallery from "./showcase-gallery";
@@ -117,8 +118,8 @@ export default async function Home() {
       <section className="market-hero conversion-hero" aria-labelledby="hero-title">
         <div className="market-hero-copy">
           <p>소상공인·개인사업자를 위한 AI 실습 교육</p>
-          <h1 id="hero-title">AI로 홈페이지부터<br />업무 시스템까지</h1>
-          <span>처음이라면 내 가게 홈페이지를 만들어 공개해 보세요. 이미 홈페이지가 있다면 예약을 받고 주문을 관리하는 기능을 함께 만들어요.</span>
+          <h1 id="hero-title">AI로 홈페이지 제작부터<br />검색 등록까지</h1>
+          <span>초급에서는 내 가게 홈페이지에 도메인을 연결하고 구글과 네이버에 등록해요. 중급에서는 예약과 주문을 관리하는 업무 시스템을 만들어요.</span>
           <strong className="hero-beginner"><a href="#lesson-guide">{lessonSchedule} · 시간표 보기 ↓</a></strong>
           <div className="hero-choice-card">
             <a href={daangnUrl} target="_blank" rel="noreferrer">당근에서 신청하기 ↗</a>
@@ -140,12 +141,13 @@ export default async function Home() {
           <article>
             <Image className="course-art" src="/images/studio/basic.webp" width={1200} height={800} sizes="(max-width: 760px) 90vw, 42vw" alt="꽃집 홈페이지의 PC와 모바일 화면 일러스트" />
             <strong>초급 · 4명 내외 그룹 교육</strong>
-            <h3>홈페이지 기초 제작</h3>
+            <h3>홈페이지 제작과 검색 등록</h3>
             <p>홈페이지가 처음이라면 가게 소개와 사진부터 준비하세요. AI에 원하는 화면을 설명하고 직접 수정하면서 배웁니다.</p>
             <ul>
               <li>메뉴와 페이지 구성, AI에게 요청할 문장 작성</li>
               <li>사진·문구·색상 수정과 모바일 화면 점검</li>
-              <li>GitHub에 소스 저장, Vercel로 공개하고 다시 수정하기</li>
+              <li>GitHub에 저장하고 Vercel에 배포한 뒤 도메인 연결</li>
+              <li>SEO·GEO 기초와 구글·네이버 검색 등록 실습</li>
             </ul>
             <p><b>실습 예시</b> 가게 소개, 메뉴판, 오시는 길이 담긴 홈페이지</p>
             <div className="course-links"><Link href="/guide#basic">초급 학습 순서 →</Link><a href={daangnUrl} target="_blank" rel="noreferrer">당근에서 초급반 신청 ↗</a></div>
@@ -159,6 +161,7 @@ export default async function Home() {
               <li>관리자 로그인, 접근 권한과 게시물 관리</li>
               <li>Supabase 데이터베이스 연결과 등록·수정·삭제</li>
               <li>예약, 고객, 주문, 재고 관리와 현황판 만들기</li>
+              <li>Google Analytics로 방문 경로 분석, SEO·GEO 심화</li>
             </ul>
             <p><b>실습 예시</b> 예약 요청을 확인하고 처리 상태를 바꾸는 관리 화면</p>
             <div className="course-links"><Link href="/guide#advanced">중급 학습 순서 →</Link><a href={daangnUrl} target="_blank" rel="noreferrer">당근에서 중급반 신청 ↗</a></div>
@@ -167,6 +170,8 @@ export default async function Home() {
         <p className="path-note"><Link className="text-link" href="/setup">수업 준비하기 →</Link></p>
         <p className="path-note">직접 만들며 배우는 수업입니다. 작업 범위와 숙련도에 따라 여러 회차가 필요할 수 있습니다. AI 도구, 도메인, 서버 등 유료 서비스는 사용 전에 비용을 확인합니다.</p>
       </section>
+
+      <SearchLesson />
 
       <div className="course-panel">
         <section className="course-compare" id="lesson-guide" aria-labelledby="compare-title">

@@ -57,6 +57,7 @@ export default function ResourcesPage() {
       <div className={styles.grid}>
         <article>
           <h3>초급 · 꽃집 홈페이지</h3>
+          <p><Link href="/#domains">도메인 등록과 검색 도구 보기 →</Link></p>
           <p>꽃집 이름과 사진, 영업시간을 준비하세요. 먼저 ChatGPT에서 소개 문구를 정리하고 Codex에 아래처럼 요청해 보세요.</p>
           <blockquote>작은 꽃집을 소개하는 홈페이지를 만들어 줘. 대표 꽃다발 3개와 가격을 카드로 보여주고, 아래에는 영업시간과 위치를 넣어 줘. 휴대폰에서는 한 줄에 한 상품씩 보여 줘.</blockquote>
         </article>
