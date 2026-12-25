@@ -1,14 +1,11 @@
+import { pageMeta } from "@/lib/site";
 import ApiLab from "./api-lab";
 import Link from "next/link";
-import type { Metadata } from "next";
 import { InfoShell } from "../info-shell";
 import SubpageHero from "../subpage-hero";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
-  title: "홈페이지 실습 자료실 | AI Together",
-  description: "초급 홈페이지와 중급 API 연동 체험과 관리자 화면 실습 예문, 배포 점검표와 학습 자료를 제공합니다.",
-};
+export const metadata = pageMeta("/resources");
 
 const groups = [
   { title:"AI 실습 도구", description:"연습할 때는 실제 고객 정보 대신 예시 자료를 사용하세요.", icon:"AI", links:[

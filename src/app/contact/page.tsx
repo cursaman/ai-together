@@ -1,13 +1,13 @@
+import { pageMeta } from "@/lib/site";
 import StudioIcon from "../studio-icon";
 import Image from "next/image";
 import { instructor, daangnUrl, lessonFormats, lessonSchedule, tuition, venue, mapUrl } from "@/lib/lesson-info";
 import Link from "next/link";
-import type { Metadata } from "next";
 import { InfoShell } from "../info-shell";
 import SubpageHero from "../subpage-hero";
 import styles from "../info-page.module.css";
 
-export const metadata: Metadata = { title: "문의·장소 안내 | AI Together", description: "BTM 빌딩 8층에서 진행하는 AI 교육의 위치, 교통편과 주차 방법을 안내합니다." };
+export const metadata = pageMeta("/contact");
 
 
 export default function ContactPage() {

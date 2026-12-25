@@ -1,13 +1,11 @@
+import { pageMeta } from "@/lib/site";
 import Link from "next/link";
 import { InfoShell } from "../info-shell";
 import Preparation from "./preparation";
-import Checklist from "./checklist";
+import Checklist, { PrepareActions } from "./checklist";
 import styles from "./setup.module.css";
 
-export const metadata = {
-  title: "수업 준비하기 | AI Together",
-  description: "홈페이지 실습에 필요한 준비물과 과정별 자료, 계정과 프로그램 설정 방법을 확인하세요.",
-};
+export const metadata = pageMeta("/setup");
 
 export default function SetupPage() {
   return <InfoShell><main id="main-content" className={styles.main}>
@@ -19,13 +17,16 @@ export default function SetupPage() {
         <p>먼저 이메일과 로그인 상태를 확인하고, 문서 폴더 안에 빈 폴더 <b>ai-together</b>를 만들어 주세요. 가게 사진은 따로 모아 두세요.</p>
         <nav className={styles.shortcuts} aria-label="준비 순서">
           <a href="#tools">프로그램 다운로드 ↓</a>
+          <a href="#optional">선택 도구 ↓</a>
           <a href="#accounts">계정 준비 ↓</a>
           <a href="#materials">과정별 자료 ↓</a>
+          <a href="/ai-together-2027.pdf" download>교육과정 PDF ↓</a>
           <a href="#help">설치가 안 될 때 ↓</a>
         </nav>
       </div>
       <Checklist />
     </div>
+    <PrepareActions />
     <Preparation />
     <section id="materials" aria-labelledby="materials-title">
       <h2 id="materials-title">과정에 맞춰 준비해 주세요</h2>

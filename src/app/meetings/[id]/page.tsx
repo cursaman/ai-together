@@ -1,3 +1,4 @@
+import { shareMeta } from "@/lib/site";
 import { venue } from "@/lib/lesson-info";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -35,10 +36,7 @@ export async function generateMetadata({ params }: MeetingDetailPageProps): Prom
     return { title: "모임을 찾을 수 없어요 | AI Together" };
   }
 
-  return {
-    title: `${meeting.title} | AI Together`,
-    description: meeting.subtitle,
-  };
+  return shareMeta("/meetings/" + encodeURIComponent(id), meeting.title + " | AI Together", meeting.subtitle);
 }
 
 export default async function MeetingDetailPage({ params }: MeetingDetailPageProps) {

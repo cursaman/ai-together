@@ -28,6 +28,7 @@ export const mapUrl = "https://map.kakao.com/link/search/" + encodeURIComponent(
 const phone = "010-2869-7095";
 export const instructor = {
   name: "이종춘",
+  experience: "솔루션 실무 20년 이상 · 고객지원 10,000회",
   phone,
   tel: "tel:" + phone.replaceAll("-", ""),
   profile: "https://www.cursamanworks.kr/#about",

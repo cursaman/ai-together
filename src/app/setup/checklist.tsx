@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { venue, lessonSchedule, tuition } from "@/lib/lesson-info";
 import styles from "./setup.module.css";
 
 const items = [
@@ -53,4 +54,52 @@ export default function Checklist() {
       <button type="button" disabled={!done.length} onClick={() => update([])}>초기화</button>
     </div>
   </section>;
+}
+
+function subscribe(refresh: () => void) {
+  window.addEventListener("storage", refresh);
+  window.addEventListener("tool-change", refresh);
+  return () => {
+    window.removeEventListener("storage", refresh);
+    window.removeEventListener("tool-change", refresh);
+  };
+}
+
+export function ToolCheck({ name }: { name: string }) {
+  const key = "ai-together:tool:" + name;
+  const [fallback, setFallback] = useState<boolean>();
+  const saved = useSyncExternalStore(subscribe, () => {
+    try { return localStorage.getItem(key) === "1"; } catch { return false; }
+  }, () => false);
+  return <label className={styles.toolCheck}>
+    <input type="checkbox" aria-label={name + " 준비 완료"} checked={fallback ?? saved} onChange={e => {
+      const value = e.target.checked;
+      try {
+        localStorage.setItem(key, value ? "1" : "0");
+        setFallback(undefined);
+        window.dispatchEvent(new Event("tool-change"));
+      } catch { setFallback(value); }
+    }} />준비 완료 {fallback !== undefined && "(저장 불가)"}
+  </label>;
+}
+
+const message = [
+  "AI Together 수업 준비 안내", lessonSchedule + " · 1회 2시간 " + tuition,
+  venue.name + " · " + venue.address, venue.transit,
+  "개인 노트북과 충전기, 인증용 휴대전화, 이메일 계정을 준비하세요.",
+  "초급은 가게 소개와 사진을, 중급은 만들 기능과 예시 자료를 준비하세요.",
+  "상세 안내 https://ai-together-mu.vercel.app/setup",
+].join("\n");
+
+export function PrepareActions() {
+  const [state, setState] = useState("");
+  return <div className={styles.printActions}>
+    <button type="button" onClick={() => window.print()}>준비물 인쇄 · PDF 저장</button>
+    <button type="button" onClick={async () => {
+      try { await navigator.clipboard.writeText(message); setState("복사 완료"); }
+      catch { setState("아래 안내문을 선택해 직접 복사하세요."); }
+    }}>준비 안내문 복사</button>
+    <span role="status">{state}</span>
+    {state && state !== "복사 완료" && <textarea aria-label="수업 준비 안내문" readOnly rows={8} value={message} onFocus={e => e.target.select()} />}
+  </div>;
 }

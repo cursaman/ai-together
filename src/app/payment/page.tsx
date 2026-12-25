@@ -1,4 +1,4 @@
-import { tuition, lessonFormats, lessonSchedule } from "@/lib/lesson-info";
+import { daangnUrl, tuition, lessonFormats, lessonSchedule } from "@/lib/lesson-info";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InfoShell } from "../info-shell";
@@ -35,17 +35,18 @@ export default function PaymentPage() {
               <h2 id="bank-title">수강료 입금 안내</h2>
             </div>
             <div className={styles.bank}>
-              <div><span>카카오뱅크</span><strong>{accountNumber}</strong></div>
+              <div><span>카카오뱅크 · 예금주 이종춘</span><strong>{accountNumber}</strong></div>
               <CopyAccountButton accountNumber={accountNumber} />
             </div>
-            <ul>
+            <ol>
               <li>당근 모임에서 원하는 과정과 일정을 확인하고 신청한 뒤 입금해 주세요.</li><li>입금자명은 신청자 이름과 같게 입력해주세요.</li>
               <li>입금 확인 후 참가 확정 안내를 보내드립니다.</li>
-              <li>신청 정보가 확인되지 않으면 입금 확인이 늦어질 수 있습니다.</li>
-            </ul>
+              <li>일정 변경·결석·취소 또는 환불 문의는 신청한 당근 모임에 수업 날짜와 과정을 알려 주세요. 환불 가능 여부와 기준은 입금 전에 확인해 주세요.</li>
+            </ol>
           </section>
 
           <div className={styles.actions}>
+            <a href={daangnUrl} target="_blank" rel="noopener noreferrer">당근에서 신청·변경 문의 ↗</a>
             <Link href="/#lesson-guide">교육 일정 확인하기</Link>
             <Link href="/contact">결제 관련 문의하기</Link>
           </div>

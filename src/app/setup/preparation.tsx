@@ -1,3 +1,4 @@
+import { ToolCheck } from "./checklist";
 import StudioIcon from "../studio-icon";
 import styles from "./setup.module.css";
 
@@ -39,6 +40,14 @@ const programs = [
   },
 ];
 
+const optional = [
+  ["카카오톡 PC", "수업 자료를 PC로 옮길 때", "https://www.kakaocorp.com/page/service/service/KakaoTalk"],
+  ["GitHub Desktop", "화면에서 변경 파일을 비교하고 저장할 때", "https://desktop.github.com/download/"],
+  ["Squoosh", "브라우저에서 사진 용량을 줄일 때", "https://squoosh.app/"],
+  ["네이버 QR코드", "공개한 홈페이지 주소를 QR코드로 만들 때", "https://qr.naver.com/"],
+  ["Postman", "중급에서 API 요청과 응답을 시험할 때", "https://www.postman.com/downloads/"],
+];
+
 const accounts = [
   ["Google", "이메일 인증", "수업에 쓸 계정으로 로그인하고 Gmail 받은편지함을 확인하세요. 인증 메일이 안 보이면 스팸함도 살펴보세요.", "https://accounts.google.com/"],
   ["ChatGPT", "기획과 제작", "데스크톱 앱과 같은 계정으로 로그인하세요. ‘작은 꽃집 홈페이지에 어떤 메뉴가 필요할까?’처럼 첫 질문을 보내 보세요.", "https://chatgpt.com/"],
@@ -61,6 +70,7 @@ export default function Preparation() {
         <article key={name} className={styles.program}>
           <h3>{name} <small>{tag}</small></h3>
           <p>{use}</p>
+          <ToolCheck name={name} />
           <div className={styles.downloads}>
             {links.map(([label, url]) => <a href={url} key={url} target="_blank" rel="noopener noreferrer">{label} ↗</a>)}
           </div>
@@ -74,6 +84,14 @@ export default function Preparation() {
           </details>
         </article>
       ))}
+    </section>
+    <section id="optional" aria-labelledby="optional-title">
+      <h2 id="optional-title">필요할 때만 쓰는 도구</h2>
+      <p>수업 전에 설치할 필요는 없습니다. Squoosh와 네이버 QR코드는 브라우저에서 이용하세요.</p>
+      {optional.map(([name, use, url]) => <article className={styles.extra} key={name}>
+        <div><a href={url} target="_blank" rel="noopener noreferrer">{name} ↗</a><p>{use}</p></div>
+        <ToolCheck name={name} />
+      </article>)}
     </section>
     <section id="accounts" aria-labelledby="accounts-title">
       <h2 id="accounts-title"><StudioIcon name="globe" /> 웹에서 준비하는 계정</h2>

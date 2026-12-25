@@ -14,7 +14,7 @@ export default function Instructor() {
       <div className={styles.profile}>
         <strong>강사 소개</strong>
         <h2 id="instructor-title">{instructor.name}</h2>
-        <p className={styles.experience}><strong>솔루션 실무 20년 이상</strong> <strong>고객지원 3,000회 이상</strong></p>
+        <p className={styles.experience}><strong>{instructor.experience}</strong></p>
         <p>고객 요구사항 분석부터 솔루션 개발, 기술지원과 운영까지 담당했습니다.</p>
         <p>이 경험을 바탕으로 기업 홈페이지와 업무 시스템을 설계하고, 웹 제작과 생성형 AI를 연결한 실습 교육을 기획합니다.</p>
         <div>

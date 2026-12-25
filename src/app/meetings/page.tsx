@@ -1,6 +1,6 @@
+import { pageMeta } from "@/lib/site";
 import { venue } from "@/lib/lesson-info";
 import { getCourseType } from "@/lib/meeting-course";
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import ResourceBar from "../resource-bar";
@@ -10,10 +10,7 @@ import { meetingCategories } from "@/data/meetings";
 import { getMeetings } from "@/lib/meetings";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
-  title: "지난 모임 | AI Together",
-  description: "소상공인·개인사업자를 위한 블로그 글, 홍보 이미지와 홈페이지 제작 실습을 찾아보세요.",
-};
+export const metadata = pageMeta("/meetings");
 
 type MeetingsPageProps = {
   searchParams: Promise<{ category?: string; course?: string }>;

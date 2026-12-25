@@ -1,3 +1,4 @@
+import { education, pageMeta } from "@/lib/site";
 import { Audience, Costs, FAQ } from "./student-guide";
 import SearchLesson from "./search-lesson";
 import StudioIcon from "./studio-icon";
@@ -10,6 +11,8 @@ import HeroSwiper from "./hero-swiper";
 import ResourceBar from "./resource-bar";
 import SiteHeader from "./site-header";
 import { getPublishedReviews } from "@/lib/reviews";
+
+export const metadata = pageMeta("/");
 
 const steps = [
   { icon: "book", number: "01", title: "배울 내용 고르기", text: "처음 만들면 초급, 기존 사이트에 기능을 더하려면 중급을 선택하세요." },
@@ -113,6 +116,7 @@ export default async function Home() {
 
 
   return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(education).replace(/</g, "\\u003c") }} />
     <ResourceBar />
     <SiteHeader />
     <main id="main-content" className="home-editorial">
@@ -172,7 +176,7 @@ export default async function Home() {
             <div className="course-links"><Link href="/guide#advanced">중급 학습 순서 →</Link><Link href="/resources#api-lab">API 실습 체험 →</Link><a href={daangnUrl} target="_blank" rel="noreferrer">당근에서 중급반 신청 ↗</a></div>
           </article>
         </div>
-        <p className="path-note"><Link className="text-link" href="/setup">수업 준비하기 →</Link></p>
+        <p className="path-note"><Link className="text-link" href="/setup">수업 준비하기 →</Link> · <a className="text-link" href="/ai-together-2027.pdf" download>교육과정 소개서 PDF ↓</a></p>
         <p className="path-note">직접 만들며 배우는 수업입니다. 작업 범위와 숙련도에 따라 여러 회차가 필요할 수 있습니다. AI 도구, 도메인, 서버 등 유료 서비스는 사용 전에 비용을 확인합니다.</p>
       </section>
 

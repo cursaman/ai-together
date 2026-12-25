@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
 import Link from "next/link";
 import { getPublishedReviews } from "@/lib/reviews";
 import { InfoShell } from "../info-shell";
 import SubpageHero from "../subpage-hero";
 import styles from "../info-page.module.css";
 
-export const metadata: Metadata = { title:"참여 후기 | AI Together", description:"AI Together 참여 후기를 소개합니다." };
+export const metadata = pageMeta("/reviews");
 
 export default async function ReviewsPage() {
   const reviews=await getPublishedReviews();
