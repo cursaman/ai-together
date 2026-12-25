@@ -19,9 +19,11 @@
 .profile a:hover { text-decoration:underline; }
 .work h3 { margin:8px 0 20px; font-size:clamp(1.45rem,2vw,2rem); }
 .work dl { margin:0; border-top:2px solid var(--ink); }
-.work dl div { display:grid; grid-template-columns:112px 1fr; gap:12px; padding:15px 0; border-bottom:1px solid var(--line); }
+.work dl div { display:grid; grid-template-columns:8.5rem minmax(0,1fr); gap:12px; padding:15px 0; border-bottom:1px solid var(--line); }
 .work dt,.work summary { font-weight:800; }
 .work dd,.work p { color:#495766; margin:0; }
+.work details + details { border-top:1px solid var(--line); }
+.work details[open] { padding-bottom:18px; }
 .work summary { cursor:pointer; padding:18px 0; color:var(--green); }
 .work ol { list-style:none; margin:0; padding:0 0 0 20px; border-left:2px solid var(--line); }
 .work li + li { margin-top:24px; }

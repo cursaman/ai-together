@@ -35,7 +35,7 @@ export const education = {
   "@graph": [
     { ...provider, "@type": "EducationalOrganization", name: "AI Together", url: origin,
       location: { "@type": "Place", name: venue.name, address: venue.address } },
-    { ...teacher, "@type": "Person", name: instructor.name, jobTitle: "강사", description: instructor.experience, url: instructor.profile },
+    { ...teacher, "@type": "Person", name: instructor.name, jobTitle: "강사", description: [instructor.experience, instructor.summary].join(". "), url: instructor.profile },
     ...[["basic", "홈페이지 제작과 검색 등록", "4명 내외 그룹으로 홈페이지를 제작하고 도메인 연결과 검색 등록을 실습합니다."],
         ["advanced", "API 연동과 관리자·업무 시스템", "1:1로 외부 API를 연결하고 예약 및 주문 관리 기능을 구현합니다."]]
       .map(([id, name, description]) => ({

@@ -28,7 +28,8 @@ export const mapUrl = "https://map.kakao.com/link/search/" + encodeURIComponent(
 const phone = "010-2869-7095";
 export const instructor = {
   name: "이종춘",
-  experience: "솔루션 실무 20년 이상 · 고객지원 10,000회",
+  experience: "IT 실무 20년 이상 · 고객지원 10,000회",
+  summary: "공공기관과 금융기관에서 쓰는 출력 양식을 개발하고 운영 중 발생한 장애에 대응했습니다. 고객이 어떤 순서로 일하고 어디에서 어려움을 겪는지 파악하는 것이 제 일의 출발점이었습니다.",
   phone,
   tel: "tel:" + phone.replaceAll("-", ""),
   profile: "https://www.cursamanworks.kr/#about",
